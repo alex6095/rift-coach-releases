@@ -54,13 +54,13 @@
           <legend class="visually-hidden">받을 파일</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="8c769aab3f832d5cbf40b6f39e566532aaf7f831ff20655740a2a40adb9571c9" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="c421cb1675aad55d4cbeb9740a23c828e0307c8e19879eb878af0067843fbcba" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
               </span>
-              <span class="platform-description">설치 프로그램 · EXE · 21.7 MB</span>
-              <span class="platform-spec">빌드 ac899a7574 · F1·M1 음성 지원</span>
+              <span class="platform-description">설치 프로그램 · EXE · 21.9 MB</span>
+              <span class="platform-spec">빌드 bcfb1423d9 · 복기 목록 개선</span>
             </label>
             <label class="platform">
               <input type="radio" name="platform" value="mac" data-sha256="bec73ed225e600d4108566780b31159af337013989f8e428e6962902b4849d3e">
@@ -115,9 +115,13 @@
             <li>잠금을 해제해 설치 파일을 저장하고 실행하세요.</li>
             <li>시작 메뉴에서 <strong>Rift Coach - 모의 경기</strong>를 열면 게임 없이 작동을 확인할 수 있습니다.</li>
             <li>실제 경기는 시작 메뉴의 <strong>Rift Coach</strong>로 실행하세요.</li>
+            <li>처음에는 왼쪽 하단의 <strong>설정 → 데이터 → 최신 버전 확인 → 다운로드</strong>에서 패치 자료를 받으세요. 이후에는 새 버전이 있을 때 <strong>업데이트</strong>를 누르세요.</li>
             <li>설정 → 일반 → 음성 알림에서 F1과 M1을 미리 들어 보세요. 기본 설정에서는 자유 문장을 시스템 음성으로 읽습니다.</li>
             <li>선택 사항인 추가 음성팩은 압축을 풀고 앱을 닫은 뒤 해당 폴더의 PowerShell에서 <code>.\install-voice.ps1</code>을 실행하세요. 모델 약 381 MiB를 한 번 내려받습니다. 앱에서 일반 코칭 읽기와 같은 목소리 합성을 켜세요. 추가 메모리가 약 500 MB 필요합니다.</li>
           </ol>
+          <p><strong>설정 → 데이터</strong>에서 내 Riot ID와 개인 API 키로 최근 10경기 동기화를 켤 수 있습니다. <strong>내 ID 찾기</strong>에서 저장된 복기나 연습 게임에서 확인한 내 Riot ID를 볼 수 있습니다. 연결 정보는 이 Windows 계정으로 암호화해 저장합니다.</p>
+          <p>복기 목록에서 참가자 Riot ID(이름#태그)로 검색할 수 있습니다. 이름 없이 저장된 경기는 일치하는 Riot 공식 전적을 찾으면 참가자 ID를 채울 수 있습니다.</p>
+          <p>게임 복사 진단은 클립보드 변경 번호와 유니코드 텍스트 형식 유무를 확인합니다. 복사한 내용은 읽지 않습니다.</p>
           <p class="notice">테스트판은 코드 서명이 없어 SmartScreen 경고가 표시될 수 있습니다.</p>
         </article>
         <article>
@@ -151,7 +155,7 @@
         </div>
         <div>
           <dt>개인정보</dt>
-          <dd>이 다운로드 페이지에는 분석 도구나 추적 스크립트가 없습니다. 다운로드 코드는 사이트로 전송되거나 저장되지 않습니다. 앱의 복기 기록과 연습 측정 원본은 사용자 기기에 저장됩니다. AI 코치는 기본 꺼짐이며, 클라우드 분석을 요청할 때는 전송할 자료를 확인하고 동의해야 합니다.</dd>
+          <dd>이 다운로드 페이지에는 분석 도구나 추적 스크립트가 없습니다. 다운로드 코드는 사이트로 전송되거나 저장되지 않습니다. 앱의 복기 기록과 연습 측정 원본은 사용자 기기에 저장됩니다. 새 Windows 빌드는 참가자 Riot ID를 복기와 검색에 쓰기 위해 사용자 기기에 저장하며, AI 복기 자료에서는 제외합니다. AI 코치는 기본 꺼짐이며, 클라우드 분석을 요청할 때는 전송할 자료를 확인하고 동의해야 합니다.</dd>
         </div>
         <div>
           <dt>대인전 제한</dt>
