@@ -1,0 +1,180 @@
+const artifacts = {
+  windows: {
+    name: "RiftCoach-Setup.exe",
+    type: "application/octet-stream",
+    magic: [0x4d, 0x5a],
+  },
+  mac: {
+    name: "RiftCoach-macOS-arm64.zip",
+    type: "application/zip",
+    magic: [0x50, 0x4b, 0x03, 0x04],
+  },
+};
+
+const saltBytes = 16;
+const ivBytes = 12;
+const tagBytes = 16;
+const headerBytes = saltBytes + ivBytes;
+
+const form = document.querySelector("#download-form");
+const platforms = document.querySelector("#platforms");
+const code = document.querySelector("#download-code");
+const reveal = document.querySelector("#reveal-code");
+const unlock = document.querySelector("#unlock-button");
+const progressRow = document.querySelector("#download-progress");
+const progress = document.querySelector("#progress");
+const status = document.querySelector("#download-status");
+const result = document.querySelector("#download-result");
+const save = document.querySelector("#save-file");
+const hash = document.querySelector("#download-hash");
+const subtle = globalThis.crypto?.subtle;
+let objectUrl;
+
+reveal.addEventListener("click", () => setCodeVisible(code.type === "password"));
+if (subtle) {
+  unlock.disabled = false;
+  form.addEventListener("submit", unlockFile);
+  platforms.addEventListener("change", clearResult);
+  code.addEventListener("input", clearResult);
+} else {
+  showStatus("이 브라우저에서는 HTTPS 연결로 페이지를 열어야 잠금을 해제할 수 있습니다.", true);
+}
+addEventListener("pagehide", event => {
+  if (!event.persisted) clearResult();
+});
+
+async function unlockFile(event) {
+  event.preventDefault();
+  if (unlock.disabled) return;
+  clearResult();
+  const normalizedCode = code.value.normalize("NFC").replace(/[\p{White_Space}\uFEFF]+/gu, "");
+  if (!normalizedCode) {
+    showStatus("다운로드 코드를 입력하세요.", true);
+    code.focus();
+    return;
+  }
+
+  const artifact = artifacts[new FormData(form).get("platform")];
+  setBusy(true);
+  showStatus("암호화된 파일을 받는 중…");
+  let retry = false;
+  try {
+    const encrypted = await fetchFile(artifact.name);
+    progress.removeAttribute("value");
+    showStatus("다운로드 코드와 파일 무결성을 확인하는 중…");
+    const plaintext = await decrypt(encrypted, normalizedCode);
+    const bytes = new Uint8Array(plaintext);
+    if (!artifact.magic.every((byte, index) => bytes[index] === byte)) {
+      throw new DownloadError("예상한 형식과 파일이 다릅니다. 배포 파일을 확인한 뒤 다시 시도하세요.");
+    }
+    showStatus("파일 저장을 준비하는 중…");
+    const digest = await subtle.digest("SHA-256", plaintext);
+    const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    objectUrl = URL.createObjectURL(new Blob([plaintext], { type: artifact.type }));
+    save.href = objectUrl;
+    save.download = artifact.name;
+    hash.textContent = hex;
+    code.value = "";
+    setCodeVisible(false);
+    result.hidden = false;
+    showStatus("잠금을 해제했습니다. 파일 저장 버튼을 선택하세요.");
+  } catch (error) {
+    clearResult();
+    showStatus(error instanceof DownloadError ? error.message : "파일을 처리할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.", true);
+    retry = true;
+  } finally {
+    setBusy(false);
+    if (retry) code.focus();
+  }
+}
+
+class DownloadError extends Error {}
+
+async function fetchFile(name) {
+  const response = await fetch(`downloads/${name}.enc`, { cache: "no-store", redirect: "error" });
+  if (!response.ok || response.headers.get("Content-Type")?.startsWith("text/html")) {
+    throw new DownloadError("선택한 배포 파일을 받을 수 없습니다. 잠시 후 다시 시도하세요.");
+  }
+  const length = Number(response.headers.get("Content-Length"));
+  if (!response.body || !Number.isSafeInteger(length) || length <= 0 || response.headers.has("Content-Encoding")) {
+    return new Uint8Array(await response.arrayBuffer());
+  }
+
+  const bytes = new Uint8Array(length);
+  let loaded = 0;
+  progress.max = length;
+  progress.value = 0;
+  const reader = response.body.getReader();
+  while (true) {
+    const { done, value: chunk } = await reader.read();
+    if (done) break;
+    if (loaded + chunk.byteLength > length) throw new DownloadError("파일 크기가 맞지 않습니다. 다시 시도하세요.");
+    bytes.set(chunk, loaded);
+    loaded += chunk.byteLength;
+    progress.value = loaded;
+  }
+  if (loaded !== length) throw new DownloadError("파일이 끝까지 전송되지 않았습니다. 다시 시도하세요.");
+  return bytes;
+}
+
+async function decrypt(encrypted, passphrase) {
+  if (encrypted.byteLength <= headerBytes + tagBytes) {
+    throw new DownloadError("암호화 파일이 손상되었거나 비어 있습니다. 다시 시도하세요.");
+  }
+
+  const encodedCode = new TextEncoder().encode(passphrase);
+  let material;
+  try {
+    material = await subtle.importKey("raw", encodedCode, "PBKDF2", false, ["deriveKey"]);
+  } finally {
+    encodedCode.fill(0);
+  }
+  const key = await subtle.deriveKey({
+    name: "PBKDF2",
+    hash: "SHA-256",
+    iterations: 600000,
+    salt: encrypted.subarray(0, saltBytes),
+  }, material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+
+  try {
+    return await subtle.decrypt({
+      name: "AES-GCM",
+      iv: encrypted.subarray(saltBytes, headerBytes),
+      tagLength: tagBytes * 8,
+    }, key, encrypted.subarray(headerBytes));
+  } catch {
+    throw new DownloadError("잠금을 해제할 수 없습니다. 코드가 올바른지 확인하세요. 파일이 손상된 경우에도 이 오류가 나타납니다.");
+  }
+}
+
+function setBusy(busy) {
+  platforms.disabled = busy;
+  code.disabled = busy;
+  reveal.disabled = busy;
+  unlock.disabled = busy;
+  unlock.textContent = busy ? "처리 중…" : "잠금 해제";
+  progressRow.hidden = !busy;
+  progress.removeAttribute("value");
+}
+
+function setCodeVisible(visible) {
+  code.type = visible ? "text" : "password";
+  reveal.setAttribute("aria-pressed", String(visible));
+}
+
+function showStatus(message, error = false) {
+  status.textContent = message;
+  status.toggleAttribute("data-error", error);
+}
+
+function clearResult() {
+  if (objectUrl) {
+    URL.revokeObjectURL(objectUrl);
+    objectUrl = undefined;
+  }
+  save.removeAttribute("href");
+  save.removeAttribute("download");
+  hash.textContent = "";
+  result.hidden = true;
+  showStatus("");
+}

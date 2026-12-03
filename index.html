@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="리그 오브 레전드용 개인 코칭 앱 Rift Coach의 Windows x64와 Mac Apple Silicon 테스트판.">
+  <title>Rift Coach · 다운로드</title>
+  <link rel="icon" type="image/png" href="assets/compass.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="downloads.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="layout nav-row">
+      <a class="brand" href="#top">
+        <img src="assets/compass.png" alt="" width="34" height="34">
+        <span>Rift Coach</span>
+      </a>
+      <nav aria-label="페이지 메뉴">
+        <a href="#downloads">다운로드</a>
+        <a href="#install">설치</a>
+        <a href="#privacy">데이터와 안전</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero layout" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">리그 오브 레전드 개인 코치</p>
+        <h1 id="hero-title">경기 중 코칭,<br><span>경기 후 복기.</span></h1>
+        <p class="intro">오브젝트 타이머, 상대 스킬과 상황별 아이템을 경기 중에 확인하세요. 경기 후에는 CS와 아이템 가치 흐름을 다시 볼 수 있습니다.</p>
+        <a class="action primary" href="#downloads">테스트판 받기</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="bearing">
+          <div class="bearing-inner">
+            <img src="assets/compass.png" alt="" width="256" height="256" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section layout" id="downloads" aria-labelledby="download-title">
+      <div class="section-heading">
+        <h2 id="download-title">다운로드</h2>
+        <p>운영체제를 선택하고 전달받은 다운로드 코드를 입력하세요.</p>
+      </div>
+      <form id="download-form" autocomplete="off">
+        <fieldset id="platforms">
+          <legend class="visually-hidden">운영체제</legend>
+          <div class="platforms">
+            <label class="platform">
+              <input type="radio" name="platform" value="windows" checked>
+              <span class="platform-heading">
+                <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
+              </span>
+              <span class="platform-description">설치 프로그램 · EXE</span>
+            </label>
+            <label class="platform">
+              <input type="radio" name="platform" value="mac">
+              <span class="platform-heading">
+                <span class="os-icon mac-icon" aria-hidden="true"><i></i></span>
+                <span><strong class="platform-name">Mac <span class="badge">베타</span></strong><span class="platform-spec">macOS 14 이상 · Apple Silicon</span></span>
+              </span>
+              <span class="platform-description">압축 앱 번들 · ZIP</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="unlock">
+          <div class="unlock-fields">
+            <label for="download-code">다운로드 코드</label>
+            <div class="code-input">
+              <input id="download-code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="code-help">
+              <button id="reveal-code" type="button" aria-pressed="false" aria-controls="download-code">코드 표시</button>
+            </div>
+            <p id="code-help">한글 다섯 단어를 입력하세요. 띄어쓰기는 생략할 수 있습니다.</p>
+          </div>
+          <button class="action primary" id="unlock-button" type="submit" disabled>잠금 해제</button>
+        </div>
+        <div class="download-progress" id="download-progress" hidden>
+          <progress id="progress" aria-label="다운로드 진행률"></progress>
+        </div>
+        <p id="download-status" class="download-status" role="status"></p>
+        <div class="download-result" id="download-result" hidden>
+          <a class="action primary" id="save-file">파일 저장</a>
+          <p>SHA-256 <code id="download-hash"></code></p>
+        </div>
+      </form>
+      <p class="download-note">암호화된 파일은 공개되어 있습니다. 파일을 열려면 다운로드 코드가 필요합니다. 코드는 브라우저에서만 사용됩니다.</p>
+      <noscript><p class="notice">브라우저에서 다운로드 잠금을 해제하려면 JavaScript가 필요합니다.</p></noscript>
+    </section>
+
+    <section class="section layout" id="install" aria-labelledby="install-title">
+      <div class="section-heading">
+        <h2 id="install-title">설치와 첫 실행</h2>
+        <p>처음 실제 경기를 열 때는 패치 자료를 받을 인터넷 연결이 필요합니다. 연습 모드와 테두리 없는 창으로 시작하세요.</p>
+      </div>
+      <div class="install-grid">
+        <article>
+          <h3>Windows</h3>
+          <ol>
+            <li>잠금을 해제해 설치 파일을 저장하고 실행하세요.</li>
+            <li>시작 메뉴에서 <strong>Rift Coach - 모의 경기</strong>를 열면 게임 없이 작동을 확인할 수 있습니다.</li>
+            <li>실제 경기는 시작 메뉴의 <strong>Rift Coach</strong>로 실행하세요.</li>
+          </ol>
+          <p class="notice">테스트판은 코드 서명이 없어 SmartScreen 경고가 표시될 수 있습니다.</p>
+        </article>
+        <article>
+          <h3>Mac 베타</h3>
+          <ol>
+            <li>잠금을 해제해 ZIP을 저장하고 압축을 푸세요. macOS 14에서의 실행은 검증 대기 중입니다.</li>
+            <li><strong>Rift Coach.app</strong>을 응용 프로그램 폴더로 옮기고 Finder에서 실행하세요.</li>
+            <li>화면 인식을 사용할 경우 macOS의 화면 기록 권한을 승인하세요.</li>
+          </ol>
+          <p class="notice">테스트판은 임시 서명으로 제공됩니다. Developer ID 서명과 Apple 공증이 없어 macOS가 실행을 제한할 수 있습니다.</p>
+        </article>
+      </div>
+      <details class="hash-help">
+        <summary>SHA-256 확인 방법</summary>
+        <p>파일이 있는 폴더에서 명령을 실행하고 출력값을 잠금 해제 후 표시된 SHA-256과 비교하세요.</p>
+        <div class="code-grid">
+          <div><h3>Windows PowerShell</h3><pre><code>Get-FileHash .\RiftCoach-Setup.exe -Algorithm SHA256</code></pre></div>
+          <div><h3>Mac 터미널</h3><pre><code>shasum -a 256 RiftCoach-macOS-arm64.zip</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="section layout safety" id="privacy" aria-labelledby="safety-title">
+      <div class="section-heading">
+        <h2 id="safety-title">데이터와 안전</h2>
+      </div>
+      <dl>
+        <div>
+          <dt>경기 데이터</dt>
+          <dd>기본 코칭은 Riot 공식 Live Client Data API와 공개 패치 자료를 사용합니다. 화면 인식을 켜면 운영체제의 캡처 기능으로 게임 창만 읽습니다. 게임 메모리 접근과 게임 입력 자동화는 사용하지 않습니다.</dd>
+        </div>
+        <div>
+          <dt>개인정보</dt>
+          <dd>이 다운로드 페이지에는 분석 도구나 추적 스크립트가 없습니다. 다운로드 코드는 사이트로 전송되거나 저장되지 않습니다. 앱의 복기 기록과 연습 측정 원본은 사용자 기기에 저장됩니다. AI 코치는 기본 꺼짐이며, 클라우드 분석을 요청할 때는 전송할 자료를 확인하고 동의해야 합니다.</dd>
+        </div>
+        <div>
+          <dt>대인전 제한</dt>
+          <dd>사람 상대 경기에서는 상대 주문 추적과 화면 기반 기능이 기본적으로 꺼집니다. 이 기능을 대인전에서 사용하면 Riot 규정 위반이며 계정 제재 위험이 있습니다. 경기 유형을 확인할 수 없을 때도 제한 기능은 꺼집니다. 테스트는 연습 모드에서 진행하세요.</dd>
+        </div>
+        <div>
+          <dt>Riot Games 고지</dt>
+          <dd>Rift Coach는 Riot Games의 승인을 받지 않았으며 Riot Games나 Riot Games의 지식재산을 공식적으로 제작·관리하는 관계자의 견해나 의견을 대변하지 않습니다. Riot Games와 관련 지식재산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="layout footer-row">
+      <a class="brand" href="#top"><img src="assets/compass.png" alt="" width="28" height="28"><span>Rift Coach</span></a>
+      <p>개인 테스트판입니다. Vanguard 호환은 확인되지 않았습니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
