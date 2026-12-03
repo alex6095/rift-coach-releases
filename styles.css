@@ -101,6 +101,7 @@ button.action:disabled { border-color: #556068; color: #d0d3d4; background: #2b3
 h2 { font-size: clamp(1.85rem, 4vw, 2.75rem); letter-spacing: -.065em; line-height: 1.2; }
 .section-heading p { color: var(--muted); margin-top: .48rem; }
 .platforms, .install-grid, .code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 1.5rem); }
+.voice-pack { grid-column: 1 / -1; }
 #platforms { min-width: 0; border: 0; margin: 0; padding: 0; }
 .platform { position: relative; min-width: 0; display: flex; flex-direction: column; gap: .9rem; padding: clamp(1.15rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); cursor: pointer; }
 .platform:has(input:checked) { background: radial-gradient(ellipse at 0 0, #433925a3, transparent 80%), var(--panel); border-color: #a1895f; }

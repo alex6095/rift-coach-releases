@@ -9,7 +9,7 @@
   <title>Rift Coach · 다운로드</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
   <link rel="stylesheet" href="styles.css">
-  <script src="downloads.js" defer></script>
+  <script src="downloads.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -47,27 +47,35 @@
     <section class="section layout" id="downloads" aria-labelledby="download-title">
       <div class="section-heading">
         <h2 id="download-title">다운로드</h2>
-        <p>운영체제를 선택하고 전달받은 다운로드 코드를 입력하세요.</p>
+        <p>받을 파일을 선택하고 전달받은 다운로드 코드를 입력하세요.</p>
       </div>
       <form id="download-form" autocomplete="off">
         <fieldset id="platforms">
-          <legend class="visually-hidden">운영체제</legend>
+          <legend class="visually-hidden">받을 파일</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="58bfd03f054688ac2c4180983e14df30377a7a547ff710f1edee84ddd107f271" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
               </span>
-              <span class="platform-description">설치 프로그램 · EXE</span>
+              <span class="platform-description">설치 프로그램 · EXE · 21.7 MB</span>
+              <span class="platform-spec">빌드 0cbd386a34 · F1·M1 음성 지원</span>
             </label>
             <label class="platform">
-              <input type="radio" name="platform" value="mac">
+              <input type="radio" name="platform" value="mac" data-sha256="bec73ed225e600d4108566780b31159af337013989f8e428e6962902b4849d3e">
               <span class="platform-heading">
                 <span class="os-icon mac-icon" aria-hidden="true"><i></i></span>
                 <span><strong class="platform-name">Mac <span class="badge">베타</span></strong><span class="platform-spec">macOS 14 이상 · Apple Silicon</span></span>
               </span>
-              <span class="platform-description">압축 앱 번들 · ZIP</span>
+              <span class="platform-description">압축 앱 번들 · ZIP · 15.1 MB</span>
+              <span class="platform-spec">이전 빌드 ad1adc0d11 · 시스템 음성만 지원</span>
+            </label>
+            <label class="platform voice-pack">
+              <input type="radio" name="platform" value="voice" data-sha256="45c1375c5299761df436142f2959c7b49f5b10cb5027845be773d6298505d482">
+              <span class="platform-heading"><strong class="platform-name">Windows 추가 음성팩 <span class="badge">선택 설치</span></strong></span>
+              <span class="platform-description">자유 문장용 F1·M1 · ZIP · 6.4 MB</span>
+              <span class="platform-spec">고정 알림은 기본 앱에 포함됩니다. 추가 음성팩은 설치 중 모델을 내려받고, 일반 코칭 문장을 PC에서 합성합니다.</span>
             </label>
           </div>
         </fieldset>
@@ -107,6 +115,8 @@
             <li>잠금을 해제해 설치 파일을 저장하고 실행하세요.</li>
             <li>시작 메뉴에서 <strong>Rift Coach - 모의 경기</strong>를 열면 게임 없이 작동을 확인할 수 있습니다.</li>
             <li>실제 경기는 시작 메뉴의 <strong>Rift Coach</strong>로 실행하세요.</li>
+            <li>설정 → 일반 → 음성 알림에서 F1과 M1을 미리 들어 보세요. 기본 설정에서는 자유 문장을 시스템 음성으로 읽습니다.</li>
+            <li>선택 사항인 추가 음성팩은 압축을 풀고 앱을 닫은 뒤 해당 폴더의 PowerShell에서 <code>.\install-voice.ps1</code>을 실행하세요. 모델 약 381 MiB를 한 번 내려받습니다. 앱에서 일반 코칭 읽기와 같은 목소리 합성을 켜세요. 추가 메모리가 약 500 MB 필요합니다.</li>
           </ol>
           <p class="notice">테스트판은 코드 서명이 없어 SmartScreen 경고가 표시될 수 있습니다.</p>
         </article>

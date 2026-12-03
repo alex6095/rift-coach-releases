@@ -4,6 +4,11 @@ const artifacts = {
     type: "application/octet-stream",
     magic: [0x4d, 0x5a],
   },
+  voice: {
+    name: "RiftCoach-Voice.zip",
+    type: "application/zip",
+    magic: [0x50, 0x4b, 0x03, 0x04],
+  },
   mac: {
     name: "RiftCoach-macOS-arm64.zip",
     type: "application/zip",
@@ -54,12 +59,14 @@ async function unlockFile(event) {
     return;
   }
 
-  const artifact = artifacts[new FormData(form).get("platform")];
+  const selected = form.querySelector('input[name="platform"]:checked');
+  const artifact = artifacts[selected.value];
+  const expectedHash = selected.dataset.sha256;
   setBusy(true);
   showStatus("암호화된 파일을 받는 중…");
   let retry = false;
   try {
-    const encrypted = await fetchFile(artifact.name);
+    const encrypted = await fetchFile(artifact.name, expectedHash);
     progress.removeAttribute("value");
     showStatus("다운로드 코드와 파일 무결성을 확인하는 중…");
     const plaintext = await decrypt(encrypted, normalizedCode);
@@ -70,6 +77,9 @@ async function unlockFile(event) {
     showStatus("파일 저장을 준비하는 중…");
     const digest = await subtle.digest("SHA-256", plaintext);
     const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    if (hex !== expectedHash) {
+      throw new DownloadError("페이지와 파일의 버전이 다릅니다. 새로고침 후 다시 받아 주세요.");
+    }
     objectUrl = URL.createObjectURL(new Blob([plaintext], { type: artifact.type }));
     save.href = objectUrl;
     save.download = artifact.name;
@@ -90,8 +100,8 @@ async function unlockFile(event) {
 
 class DownloadError extends Error {}
 
-async function fetchFile(name) {
-  const response = await fetch(`downloads/${name}.enc`, { cache: "no-store", redirect: "error" });
+async function fetchFile(name, hash) {
+  const response = await fetch(`downloads/${name}.enc?v=${hash}`, { cache: "no-store", redirect: "error" });
   if (!response.ok || response.headers.get("Content-Type")?.startsWith("text/html")) {
     throw new DownloadError("선택한 배포 파일을 받을 수 없습니다. 잠시 후 다시 시도하세요.");
   }
