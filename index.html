@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10151a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="리그 오브 레전드용 개인 코칭 앱 Rift Coach의 Windows x64와 Mac Apple Silicon 테스트판.">
-  <title>Rift Coach · 다운로드</title>
+  <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 경기 중 오버레이, 연습 모드의 포탑 사거리와 피해 추정, 경기 후 복기를 한 앱에서 확인하세요.">
+  <title>Rift Coach · 앱 소개와 다운로드</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="downloads.js?v=3" defer></script>
 </head>
 <body id="top">
@@ -20,6 +20,7 @@
         <span>Rift Coach</span>
       </a>
       <nav aria-label="페이지 메뉴">
+        <a href="#features">주요 기능</a>
         <a href="#downloads">다운로드</a>
         <a href="#install">설치</a>
         <a href="#privacy">데이터와 안전</a>
@@ -28,19 +29,62 @@
   </header>
 
   <main id="main">
-    <section class="hero layout" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">리그 오브 레전드 개인 코치</p>
-        <h1 id="hero-title">경기 중 코칭,<br><span>경기 후 복기.</span></h1>
-        <p class="intro">오브젝트 타이머, 상대 스킬과 상황별 아이템을 경기 중에 확인하세요. 경기 후에는 CS와 아이템 가치 흐름을 다시 볼 수 있습니다.</p>
-        <a class="action primary" href="#downloads">테스트판 받기</a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="bearing">
-          <div class="bearing-inner">
-            <img src="assets/compass.png" alt="" width="256" height="256" fetchpriority="high">
+    <section class="hero-shell" aria-labelledby="hero-title">
+      <div class="hero layout">
+        <div class="hero-copy">
+          <p class="eyebrow">리그 오브 레전드 개인 코치</p>
+          <h1 id="hero-title">경기 중 코칭,<br><span>경기 후 복기.</span></h1>
+          <p class="intro">드래곤과 바론 타이머를 경기 화면에서 확인하고, 연습 모드에서 포탑 사거리와 콤보 피해를 살펴보세요. 경기 뒤에는 아이템 구매와 교전 흐름을 다시 볼 수 있습니다.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="#downloads">테스트판 받기</a>
+            <a class="action secondary" href="#features">주요 기능 보기</a>
           </div>
         </div>
+        <figure class="trailer" aria-labelledby="trailer-caption">
+          <div class="trailer-frame">
+            <video controls playsinline preload="none" poster="media/rift-coach-intro.webp?v=2" width="1280" height="720" aria-label="Rift Coach 소개 영상">
+              <source src="media/rift-coach-intro.mp4?v=2" type="video/mp4">
+              <track kind="captions" src="media/rift-coach-intro.ko.vtt?v=2" srclang="ko" label="한국어">
+              <a href="media/rift-coach-intro.mp4?v=2">소개 영상 파일 열기</a>
+            </video>
+          </div>
+          <figcaption id="trailer-caption">
+            <strong>Rift Coach 소개 영상</strong>
+            <span>40초 · Windows 테스트판 · 연습과 모의 화면</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section layout features" id="features" aria-labelledby="feature-title">
+      <div class="section-heading">
+        <h2 id="feature-title">주요 기능</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>경기 오버레이</h3>
+          <p>드래곤·바론의 등장 시간과 라인 상성을 확인하세요. 상대 조합을 보고 필요한 방어·치유 감소 아이템도 살펴볼 수 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h3>스펠 체크</h3>
+          <p>상대 점멸이나 궁극기 사용을 직접 체크해 남은 시간과 예상 복귀 구간을 확인하세요. 연습 모드와 봇전에서 써볼 수 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h3>상대 QWER 쿨다운</h3>
+          <p>맞라이너의 스킬 아이콘과 예상 쿨다운을 한 줄로 봅니다. 초상화로 다른 상대를 고정하고, 펼치면 랭크별 기본 쿨다운을 확인할 수 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h3>연습 모드 실험실</h3>
+          <p>적 포탑 사거리와 내 콤보 피해를 추정합니다. 상대 콤보가 나 또는 선택한 아군에게 적중할 때의 위험도 표시합니다.</p>
+        </article>
+        <article class="feature">
+          <h3>계정별 경기 복기</h3>
+          <p>저장된 경기를 계정별로 보고 CS와 아이템 가치 변화를 비교하세요. 개인 Riot API 키로 공식 구매·교전 타임라인을 가져올 수 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h3>음성 알림과 AI 코칭</h3>
+          <p>드래곤 등장 같은 주요 타이밍을 음성으로 듣고, AI 코치에 현재 상황을 물어볼 수 있습니다. AI 코칭은 지원되는 Codex 또는 Claude CLI와 기존 구독을 연결해 선택적으로 사용합니다.</p>
+        </article>
       </div>
     </section>
 
@@ -54,13 +98,13 @@
           <legend class="visually-hidden">받을 파일</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="1b6bb114f24379c27d9d06ddda69ff175eee2406c5a3aeafb030b2d6800f833d" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="63f3348f4223a707fe13206945d5570fc6226a14431139412fc6aa39bd9e0bdd" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
               </span>
               <span class="platform-description">설치 프로그램 · EXE · 22.2 MB</span>
-              <span class="platform-spec">빌드 b1a49ad730 · 계정별 복기와 공식 타임라인</span>
+              <span class="platform-spec">빌드 a59b895b36 · 포탑 사거리와 피격 위험 추정</span>
             </label>
             <label class="platform">
               <input type="radio" name="platform" value="mac" data-sha256="bec73ed225e600d4108566780b31159af337013989f8e428e6962902b4849d3e">
@@ -172,7 +216,7 @@
   <footer>
     <div class="layout footer-row">
       <a class="brand" href="#top"><img src="assets/compass.png" alt="" width="28" height="28"><span>Rift Coach</span></a>
-      <p>개인 테스트판입니다. Vanguard 호환은 확인되지 않았습니다.</p>
+      <p>개인 테스트판입니다. Rift Coach는 Riot Games의 승인을 받거나 후원받는 프로젝트가 아닙니다.</p>
     </div>
   </footer>
 </body>
