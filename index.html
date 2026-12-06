@@ -9,7 +9,7 @@
   <title>Rift Coach · 앱 소개와 다운로드</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
   <link rel="stylesheet" href="styles.css?v=2">
-  <script src="downloads.js?v=3" defer></script>
+  <script src="downloads.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -91,20 +91,22 @@
     <section class="section layout" id="downloads" aria-labelledby="download-title">
       <div class="section-heading">
         <h2 id="download-title">다운로드</h2>
-        <p>받을 파일을 선택하고 전달받은 다운로드 코드를 입력하세요.</p>
+        <p id="build-check" role="status" hidden></p>
+        <p>받을 파일을 선택하고 다운로드 코드를 입력하세요.</p>
+        <p>Windows 업데이트는 경기 후 앱을 닫고 새 설치 파일을 실행하세요. 기존 앱을 지울 필요 없이 설정과 복기 기록이 유지됩니다.</p>
       </div>
       <form id="download-form" autocomplete="off">
         <fieldset id="platforms">
           <legend class="visually-hidden">받을 파일</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="8338fe16dc95416fcb255abcf10d41a4c72a4f5b6a10cba8479c110c11bbd6b7" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="8b73e9f027ab2552a509b7dc3583975e87f33d1f27e5e1889c394b75aa4cd5a8" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
               </span>
               <span class="platform-description">설치 프로그램 · EXE · 22.3 MB</span>
-              <span class="platform-spec">빌드 f73b043f4c · 설치 후 실행과 전체 화면 안내 개선</span>
+              <span class="platform-spec">빌드 <span id="windows-build">8917636f7c</span> · 로밍 도착 예고와 앱 업데이트 확인</span>
             </label>
             <label class="platform">
               <input type="radio" name="platform" value="mac" data-sha256="f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726">

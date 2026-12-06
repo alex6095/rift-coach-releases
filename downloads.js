@@ -35,6 +35,17 @@ const hash = document.querySelector("#download-hash");
 const subtle = globalThis.crypto?.subtle;
 let objectUrl;
 
+// Compare public build IDs only. A different hash does not imply chronological order.
+const installed = new URLSearchParams(globalThis.location?.search).get("windows");
+const published = document.querySelector("#windows-build")?.textContent?.trim();
+if (/^[a-f0-9]{10,40}$/.test(installed) && /^[a-f0-9]{10,40}$/.test(published)) {
+  const notice = document.querySelector("#build-check");
+  notice.textContent = installed === published
+    ? "현재 Windows 배포판을 사용 중입니다. 다시 설치할 필요가 없습니다."
+    : `설치된 빌드 ${installed} · 배포 빌드 ${published} — 버전이 다릅니다. 아래 Windows 설치 파일로 교체할 수 있습니다.`;
+  notice.hidden = false;
+}
+
 reveal.addEventListener("click", () => setCodeVisible(code.type === "password"));
 if (subtle) {
   unlock.disabled = false;
