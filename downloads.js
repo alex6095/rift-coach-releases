@@ -4,11 +4,6 @@ const artifacts = {
     type: "application/octet-stream",
     magic: [0x4d, 0x5a],
   },
-  voice: {
-    name: "RiftCoach-Voice.zip",
-    type: "application/zip",
-    magic: [0x50, 0x4b, 0x03, 0x04],
-  },
   mac: {
     name: "RiftCoach-macOS-arm64.zip",
     type: "application/zip",

@@ -9,7 +9,7 @@
   <title>Rift Coach · 앱 소개와 다운로드</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
   <link rel="stylesheet" href="styles.css?v=2">
-  <script src="downloads.js?v=4" defer></script>
+  <script src="downloads.js?v=5" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -101,13 +101,13 @@
           <legend class="visually-hidden">받을 파일</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="374f985b8f97e147db0f75c75d7659dbea51120307cf946ded3a37c4d65020e2" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="a528696309432c45859ad6627959f45c65da5700bfb0390457882153605c9237" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
               </span>
-              <span class="platform-description">설치 프로그램 · EXE · 49.8 MB</span>
-              <span class="platform-spec">안정판 · 빌드 <span id="windows-build">c4aaf7d3ee</span> · 정글 복기 자료 내장 · 1분 전 위치별 분포</span>
+              <span class="platform-description">설치 프로그램 · EXE · 50.2 MB</span>
+              <span class="platform-spec">안정판 · 빌드 <span id="windows-build">0a9e2823f5</span> · 정글 복기 자료 내장 · 추가 음성은 앱 설정에서 설치</span>
             </label>
             <label class="platform">
               <input type="radio" name="platform" value="mac" data-sha256="f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726">
@@ -117,12 +117,6 @@
               </span>
               <span class="platform-description">압축 앱 번들 · ZIP · 21.5 MB</span>
               <span class="platform-spec">빌드 ddb8f2e601 · 대시보드 버튼과 화면별 조작 개선</span>
-            </label>
-            <label class="platform voice-pack">
-              <input type="radio" name="platform" value="voice" data-sha256="9f1023a499e0d4e1b0882fd80f6d5de98c0a0a9be42d4a02b83a1d7881fea7ad">
-              <span class="platform-heading"><strong class="platform-name">Windows 추가 음성팩 <span class="badge">선택 설치</span></strong></span>
-              <span class="platform-description">자유 문장용 F1·M1 · 음질 개선 · 시작 무음 단축 · ZIP · 6.4 MB</span>
-              <span class="platform-spec">고정 알림은 기본 앱에 포함됩니다. 추가 음성팩은 설치 중 모델을 내려받고, 일반 코칭 문장을 PC에서 합성합니다.</span>
             </label>
           </div>
         </fieldset>
@@ -164,7 +158,7 @@
             <li>이후에는 <strong>Rift Coach - 모의 경기</strong>로 게임 없이 확인할 수 있습니다. 새 패치는 <strong>설정 → 데이터 → 최신 버전 확인</strong>에서 확인합니다.</li>
             <li>정글 동선은 경기 종료 후 <strong>복기 → 공식 타임라인 → 정글 통계 · 실험</strong>에서 확인하세요. 시간을 고르고 1분 전 구역 조건을 켠 다음, 실제 위치를 열어 비교하세요. 통계 자료는 설치 파일에 포함됩니다.</li>
             <li>설정 → 일반 → 음성 알림에서 F1과 M1을 미리 들어 보세요. 기본 설정에서는 자유 문장을 시스템 음성으로 읽습니다.</li>
-            <li>선택 사항인 추가 음성팩은 압축을 풀고 앱을 닫은 뒤 해당 폴더의 PowerShell에서 <code>.\install-voice.ps1</code>을 실행하세요. 모델 약 381 MiB를 한 번 내려받습니다. 앱에서 일반 코칭 읽기와 같은 목소리 합성을 켜세요. 추가 메모리가 약 500 MB 필요합니다.</li>
+            <li>일반 코칭 문장도 같은 목소리로 듣고 싶다면 같은 화면의 <strong>추가 음성 설치</strong>를 누르세요. 출처와 크기를 확인한 뒤 음성 엔진과 모델 약 393 MiB를 앱이 직접 내려받아 검증합니다. 추가 메모리가 약 500 MB 필요합니다.</li>
           </ol>
           <p>계정 설정 없이 바로 플레이해도 복기가 저장됩니다. 여러 계정으로 플레이했다면 복기에서 계정별 성적을 확인하세요. 이름이 빠진 예전 경기는 직접 골라 계정을 지정하거나 해제할 수 있습니다.</p>
           <p><strong>설정 → 데이터</strong>에서 기본 계정과 개인 Riot API 키를 각각 관리합니다. 키만 등록하면 조회가 시작되지 않습니다. 프로필에서 이름#태그로 랭크와 숙련도를 확인하거나, 최근 10경기를 동기화하거나, 한 경기의 구매·교전 타임라인을 불러올 수 있습니다. 자동 동기화는 기본으로 꺼져 있습니다.</p>
