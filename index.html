@@ -80,6 +80,7 @@
         <article class="feature">
           <h3>계정별 경기 복기</h3>
           <p>저장된 경기를 계정별로 보고 CS와 아이템 가치 변화를 비교하세요. 개인 Riot API 키로 공식 구매·교전 타임라인을 가져올 수 있습니다.</p>
+          <p>Windows에서는 경기 후 상대 정글러가 1분 전에 있던 구역을 기준으로 다음 위치의 분포를 볼 수 있습니다. 한국 솔랭 16.23 패치 9,775경기에서 같은 조건의 표본이 30경기 이상인 경우만 표시합니다. 목격과 칼날부리 와드를 가정하는 별도 실험도 포함합니다.</p>
         </article>
         <article class="feature">
           <h3>음성 알림과 AI 코칭</h3>
@@ -100,13 +101,13 @@
           <legend class="visually-hidden">받을 파일</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="ef3612b22b3546a82bf4042086cd250626ddef80ce4f9e15245743c8df4795e2" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="374f985b8f97e147db0f75c75d7659dbea51120307cf946ded3a37c4d65020e2" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
               </span>
-              <span class="platform-description">설치 프로그램 · EXE · 49.6 MB</span>
-              <span class="platform-spec">빌드 <span id="windows-build">6cb09a64eb</span> · 창 크기 자동 인식 · 우리·상대 기준 위치 안내 · 캡처 부하 감소</span>
+              <span class="platform-description">설치 프로그램 · EXE · 49.8 MB</span>
+              <span class="platform-spec">안정판 · 빌드 <span id="windows-build">c4aaf7d3ee</span> · 정글 복기 자료 내장 · 1분 전 위치별 분포</span>
             </label>
             <label class="platform">
               <input type="radio" name="platform" value="mac" data-sha256="f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726">
@@ -161,6 +162,7 @@
             <li>잠금을 해제해 설치 파일을 저장하고 실행하세요.</li>
             <li>설치 완료 화면에서 <strong>Rift Coach 열기</strong>를 누르거나 시작 메뉴에서 앱을 엽니다. 초상화와 주문 아이콘에 필요한 패치 자료를 자동으로 받습니다. 실패하면 앱의 <strong>다시 받기</strong>를 누르세요.</li>
             <li>이후에는 <strong>Rift Coach - 모의 경기</strong>로 게임 없이 확인할 수 있습니다. 새 패치는 <strong>설정 → 데이터 → 최신 버전 확인</strong>에서 확인합니다.</li>
+            <li>정글 동선은 경기 종료 후 <strong>복기 → 공식 타임라인 → 정글 통계 · 실험</strong>에서 확인하세요. 시간을 고르고 1분 전 구역 조건을 켠 다음, 실제 위치를 열어 비교하세요. 통계 자료는 설치 파일에 포함됩니다.</li>
             <li>설정 → 일반 → 음성 알림에서 F1과 M1을 미리 들어 보세요. 기본 설정에서는 자유 문장을 시스템 음성으로 읽습니다.</li>
             <li>선택 사항인 추가 음성팩은 압축을 풀고 앱을 닫은 뒤 해당 폴더의 PowerShell에서 <code>.\install-voice.ps1</code>을 실행하세요. 모델 약 381 MiB를 한 번 내려받습니다. 앱에서 일반 코칭 읽기와 같은 목소리 합성을 켜세요. 추가 메모리가 약 500 MB 필요합니다.</li>
           </ol>
