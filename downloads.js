@@ -99,7 +99,7 @@ async function unlockFile(event) {
   clearResult();
   const normalizedCode = code.value.normalize("NFC").replace(/[\p{White_Space}\uFEFF]+/gu, "");
   if (!normalizedCode) {
-    showStatus("다운로드 코드를 입력하세요.", true);
+    showStatus("다운로드 코드를 입력하세요.", true, true);
     code.focus();
     return;
   }
@@ -150,7 +150,7 @@ async function unlockFile(event) {
       expiry = setTimeout(forgetTransfer, 120000);
     }
     clearResult();
-    showStatus(error instanceof DownloadError ? error.message : "파일을 처리할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.", true);
+    showStatus(error instanceof DownloadError ? error.message : "파일을 처리할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.", true, error instanceof CodeError);
     retry = true;
   } finally {
     if (pending === request) {
@@ -244,7 +244,8 @@ function setCodeVisible(visible) {
   reveal.setAttribute("aria-pressed", String(visible));
 }
 
-function showStatus(message, error = false) {
+function showStatus(message, error = false, invalidCode = false) {
+  code.setAttribute("aria-invalid", String(invalidCode));
   status.textContent = message;
   status.toggleAttribute("data-error", error);
 }

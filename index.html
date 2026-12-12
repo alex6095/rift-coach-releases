@@ -3,223 +3,305 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10151a">
+  <meta name="theme-color" content="#080f19">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 경기 중 오버레이, 연습 모드의 포탑 사거리와 피해 추정, 경기 후 복기를 한 앱에서 확인하세요.">
-  <title>Rift Coach · 앱 소개와 다운로드</title>
+  <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 실시간 오버레이와 AI 코칭부터 연습 모드, 경기 복기까지. Windows와 Mac에서 만나보세요.">
+  <title>Rift Coach · 리그 오브 레전드 개인 코치</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="downloads.js?v=6" defer></script>
+  <link rel="preload" href="assets/heading.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dawn.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="downloads.js?v=7" defer></script>
+  <script src="experience.js?v=1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="compass" viewBox="0 0 48 48">
+      <path d="M24 0l2.6 6.2L24 10l-2.6-3.8zM48 24l-6.2 2.6L38 24l3.8-2.6zM24 48l-2.6-6.2L24 38l2.6 3.8zM0 24l6.2-2.6L10 24l-3.8 2.6z"/>
+      <circle cx="24" cy="24" r="18" stroke="currentColor" fill="none" stroke-width="1.7"/>
+      <circle cx="24" cy="24" r="15" stroke="currentColor" fill="none" stroke-width=".55"/>
+      <path d="M38 10L28 28 10 38 20 20Z" fill="#b68b50" stroke="currentColor"/>
+      <path d="M38 10L24 24 20 20ZM10 38L24 24 28 28Z" fill="#fff1c1"/><path d="M38 10L28 28 24 24Z"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.8Q7 4 8.6 5l11 6q1.7 1 0 2l-11 6Q7 20 7 18.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.7 1c.1 1.25-.5 2.6-1.26 3.5-.84 1-2.15 1.72-3.42 1.6-.12-1.23.49-2.6 1.27-3.42C14.12 1.78 15.52 1.08 16.7 1ZM20.8 8.4c-2.12 1.24-2.55 3-2.52 4.28.05 2.02 1.26 3.75 3.05 4.55-.6 1.81-1.6 3.36-2.48 4.48-1.24 1.55-2.42 1.53-3.86.88-1.9-.86-3.31-.82-5.07.01-1.46.69-2.63.57-3.8-.8C3.37 18.7 1 12.46 3.69 8.85c1.27-1.72 3.02-2.6 5.03-2.48 1.26.08 2.75 1.04 3.56 1.04.83 0 2.7-1.13 4.38-1.04 1.84.09 3.15.9 4.14 2.03Z"/></symbol>
+  </svg>
+
   <header class="site-header">
     <div class="layout nav-row">
-      <a class="brand" href="#top">
-        <img src="assets/compass.png" alt="" width="34" height="34">
-        <span>Rift Coach</span>
+      <a class="brand" href="#top" aria-label="Rift Coach 처음으로">
+        <svg aria-hidden="true"><use href="#compass"/></svg>Rift Coach
       </a>
-      <nav aria-label="페이지 메뉴">
+      <nav id="navigation" aria-label="페이지 메뉴">
         <a href="#features">주요 기능</a>
-        <a href="#downloads">다운로드</a>
-        <a href="#install">설치</a>
-        <a href="#privacy">데이터와 안전</a>
+        <a href="#install">설치 가이드</a>
+        <a href="#faq">자주 묻는 질문</a>
       </nav>
+      <a class="nav-download" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>다운로드</a>
+      <button type="button" id="menu" aria-label="메뉴 열기" aria-controls="navigation" aria-expanded="false" hidden>
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero-shell" aria-labelledby="hero-title">
-      <div class="hero layout">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="layout hero-body">
         <div class="hero-copy">
-          <p class="eyebrow">리그 오브 레전드 개인 코치</p>
-          <h1 id="hero-title">경기 중 코칭,<br><span>경기 후 복기.</span></h1>
-          <p class="intro">드래곤과 바론 타이머를 경기 화면에서 확인하고, 연습 모드에서 포탑 사거리와 콤보 피해를 살펴보세요. 경기 뒤에는 아이템 구매와 교전 흐름, 상대 정글러의 동선을 다시 볼 수 있습니다.</p>
+          <p class="eyebrow">League of Legends</p>
+          <h1 id="hero-title">협곡을 읽는<br><span>두 번째 시선</span></h1>
+          <p class="intro">드래곤과 바론 타이밍을 실시간으로 확인하고,<br>경기 후엔 승부를 가른 교전을 복기하세요.</p>
           <div class="hero-actions">
-            <a class="action primary" href="#downloads">앱 다운로드</a>
-            <a class="action secondary" href="#features">주요 기능 보기</a>
+            <a class="action primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>앱 다운로드</a>
+            <a class="action trailer-link" href="media/rift-coach-intro.mp4?v=3" data-scene="0" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#play"/></svg>소개 영상<span>0:46</span>
+            </a>
           </div>
+          <p class="requirements">Windows 11 <i></i> Mac 베타 <span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>다운로드 코드 필요</span></p>
         </div>
-        <figure class="trailer" aria-labelledby="trailer-caption">
-          <div class="trailer-frame">
-            <video controls playsinline preload="none" poster="media/rift-coach-intro.webp?v=3" width="1280" height="720" aria-label="Rift Coach 소개 영상">
-              <source src="media/rift-coach-intro.mp4?v=3" type="video/mp4">
-              <track kind="captions" src="media/rift-coach-intro.ko.vtt?v=3" srclang="ko" label="한국어">
-              <a href="media/rift-coach-intro.mp4?v=3">소개 영상 파일 열기</a>
-            </video>
+      </div>
+    </section>
+
+    <section id="features" aria-label="주요 기능">
+      <div class="layout">
+        <div class="feature-tabs" aria-label="기능 선택">
+          <a id="tab-play" href="#panel-play">
+            <i class="relic hourglass" aria-hidden="true"></i>
+            <span>실시간 오버레이<small>오브젝트 타이머 · 상성</small></span>
+          </a>
+          <a id="tab-coach" href="#panel-coach">
+            <i class="relic crystal" aria-hidden="true"></i>
+            <span>AI 코칭<small>상황별 조언 · 음성 알림</small></span>
+          </a>
+          <a id="tab-practice" href="#panel-practice">
+            <i class="relic tower" aria-hidden="true"></i>
+            <span>연습 모드<small>포탑 사거리 · 킬각</small></span>
+          </a>
+          <a id="tab-review" href="#panel-review">
+            <i class="relic book" aria-hidden="true"></i>
+            <span>경기 복기<small>교전 분석 · 정글 동선</small></span>
+          </a>
+        </div>
+        <article class="feature-panel" id="panel-play">
+          <div>
+            <p class="kicker">실시간 오버레이</p>
+            <h2>다음 교전까지 얼마나 남았을까?</h2>
+            <p>드래곤과 바론의 등장 시간을 경기 화면에서 확인하세요. 맞라이너의 Q·W·E·R은 아이템과 룬, 레벨을 반영한 예상 쿨다운으로 보여줍니다.</p>
+            <p>내 챔피언의 코어 아이템 순서와 부족한 골드를 확인할 수 있어요. 연습 모드에서는 상대 점멸과 궁극기 사용을 직접 기록해 보세요.</p>
+            <a class="risk-link" href="#privacy">대인전 제한과 계정 제재 위험 확인하기 <span aria-hidden="true">↗</span></a>
           </div>
-          <figcaption id="trailer-caption">
-            <strong>Rift Coach 소개 영상</strong>
-            <span>46초 · Windows 안정판 · 연습과 모의 화면</span>
-          </figcaption>
-        </figure>
+          <a class="preview" data-scene="2.6" href="media/rift-coach-intro.mp4?v=3#t=2.6" aria-label="실시간 오버레이 장면부터 영상 재생" aria-haspopup="dialog">
+            <img width="960" height="540" loading="lazy" src="assets/overlay.webp" alt="오브젝트와 추천 아이템이 표시된 모의 경기 대시보드">
+            <span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+          </a>
+        </article>
+        <article class="feature-panel" id="panel-coach">
+          <div>
+            <p class="kicker">AI 코칭</p>
+            <h2>지금은 라인을 밀어도 될까?</h2>
+            <p>귀환과 교전 사이에서 고민될 때 AI 코치에게 물어보세요. 드래곤 등장처럼 시간이 정해진 알림은 AI를 연결하지 않아도 음성으로 들을 수 있어요.</p>
+            <p>AI 코칭은 기본으로 꺼져 있습니다. 사용하려면 지원되는 Codex 또는 Claude CLI와 구독이 필요하며, 전송할 자료를 확인하고 동의한 뒤 사용량이 차감됩니다.</p>
+          </div>
+          <a class="preview" data-scene="15.6" href="media/rift-coach-intro.mp4?v=3#t=15.6" aria-label="AI 코칭 장면부터 영상 재생" aria-haspopup="dialog">
+            <img width="960" height="540" loading="lazy" src="assets/coaching.webp" alt="드래곤 준비에 대해 조언하는 모의 코칭 예시">
+            <span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+          </a>
+        </article>
+        <article class="feature-panel" id="panel-practice">
+          <div>
+            <p class="kicker">연습 모드</p>
+            <h2>한 걸음 더 들어가도 될까?</h2>
+            <p>포탑 사거리를 점선으로 확인하고, 내 콤보로 줄 수 있는 피해와 상대에게 받을 수 있는 피해를 비교하세요.</p>
+            <p>Windows 앱의 화면 인식 탭에서 사거리, 킬각, 피격 위험을 각각 켤 수 있습니다. 화면에서 추정한 값이므로 점선이 끊긴 곳에서도 공격받을 수 있어요.</p>
+            <a class="risk-link" href="#privacy">대인전 제한과 계정 제재 위험 확인하기 <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="preview" data-scene="20.5" href="media/rift-coach-intro.mp4?v=3#t=20.5" aria-label="연습 모드 장면부터 영상 재생" aria-haspopup="dialog">
+            <img width="960" height="540" loading="lazy" src="assets/practice.webp" alt="연습 모드에서 실제 포탑 경계와 점선 추정치를 비교하는 장면">
+            <span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+          </a>
+        </article>
+        <article class="feature-panel" id="panel-review">
+          <div>
+            <p class="kicker">경기 복기</p>
+            <h2>어느 순간부터 차이가 났을까?</h2>
+            <p>시간대별 CS와 아이템 가치로 격차가 벌어진 순간을 찾으세요. 개인 Riot API 키를 등록하면 공식 구매·교전 타임라인을 불러올 수 있어요.</p>
+            <p>Windows에서는 경기 종료 후 상대 정글러가 1분 전에 있던 구역을 기준으로 다음 위치의 분포와 실제 동선을 비교할 수 있어요.</p>
+          </div>
+          <a class="preview" data-scene="30.3" href="media/rift-coach-intro.mp4?v=3#t=30.3" aria-label="경기 복기 장면부터 영상 재생" aria-haspopup="dialog">
+            <img width="960" height="540" loading="lazy" src="assets/review.webp" alt="시간대별 CS와 아이템 가치를 보여주는 모의 복기 화면">
+            <span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+          </a>
+        </article>
       </div>
     </section>
 
-    <section class="section layout features" id="features" aria-labelledby="feature-title">
-      <div class="section-heading">
-        <h2 id="feature-title">주요 기능</h2>
-      </div>
-      <div class="feature-grid">
-        <article class="feature">
-          <h3>경기 오버레이</h3>
-          <p>드래곤·바론의 등장 시간과 라인 상성을 확인하세요. 지원하는 챔피언은 코어 순서와 부족한 골드를 보여줍니다. 신발과 치유 감소 아이템은 따로 확인하세요.</p>
-        </article>
-        <article class="feature">
-          <h3>스펠 체크</h3>
-          <p>상대 점멸이나 궁극기 사용을 직접 체크해 남은 시간과 예상 복귀 구간을 확인하세요. 연습 모드와 봇전에서 써볼 수 있습니다.</p>
-        </article>
-        <article class="feature">
-          <h3>챔피언 상성·QWER</h3>
-          <p>픽을 고르는 동안 코치 앱에서 내 챔피언과 포지션을 선택하세요. Windows에서 OP.GG 자동 조회를 켜면 유리한 상대와 까다로운 상대, 아군 조합과 빌드를 미리 볼 수 있습니다. 예상 상대까지 고르면 대결을 준비하고, 실제 배정이 같으면 그대로 이어 씁니다. TrackDIFF 통계도 직접 조회할 수 있습니다. 상대 스킬의 기본 쿨다운은 경기 전에, 맞라이너의 예상 쿨다운은 경기 중에 확인할 수 있습니다.</p>
-        </article>
-        <article class="feature">
-          <h3>실험실 · 소환사의 협곡</h3>
-          <p>화면 인식 탭에서 포탑 사거리, 킬각, 피격 위험을 따로 켤 수 있습니다. Windows에서는 카메라를 움직일 때 점선이 포탑을 따라가고 미니맵과 스킬창을 피해 그려집니다. 점선이 끊긴 곳도 공격받을 수 있습니다.</p>
-        </article>
-        <article class="feature">
-          <h3>계정별 경기 복기</h3>
-          <p>저장된 경기를 계정별로 보고 CS와 아이템 가치 변화를 비교하세요. 개인 Riot API 키로 공식 구매·교전 타임라인을 가져올 수 있습니다.</p>
-          <p>Windows에서는 경기 후 상대 정글러가 1분 전에 있던 구역을 기준으로 다음 위치의 분포를 볼 수 있습니다. 한국 솔랭 16.23 패치 9,775경기에서 같은 조건의 표본이 30경기 이상인 경우만 표시합니다. 목격과 칼날부리 와드를 가정하는 별도 실험도 포함합니다.</p>
-        </article>
-        <article class="feature">
-          <h3>음성 알림과 AI 코칭</h3>
-          <p>드래곤 등장 같은 주요 타이밍을 음성으로 듣고, AI 코치에 현재 상황을 물어볼 수 있습니다. AI 코칭은 지원되는 Codex 또는 Claude CLI와 기존 구독을 연결해 선택적으로 사용합니다.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section layout" id="downloads" aria-labelledby="download-title">
-      <div class="section-heading">
-        <h2 id="download-title">다운로드</h2>
-        <p id="build-check" role="status" hidden></p>
-        <p>사용할 컴퓨터를 선택한 뒤 코드로 잠금을 풀고 파일을 저장하세요.</p>
-      </div>
-      <form id="download-form" autocomplete="off">
-        <fieldset id="platforms">
-          <legend class="visually-hidden">운영체제 선택</legend>
-          <div class="platforms">
-            <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="a09bafca03159a7f06d96a49362fb29b25edb70993b289b7f48e25dd7805ede5" checked>
-              <span class="platform-heading">
-                <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span><strong class="platform-name">Windows <span class="badge">안정판</span></strong><span class="platform-spec">Windows 11 · x64</span></span>
+    <section id="downloads" aria-labelledby="download-title">
+      <div class="layout download-layout">
+        <div class="download-intro">
+          <p class="eyebrow">Download</p>
+          <h2 id="download-title">Rift Coach 다운로드</h2>
+          <p id="build-check" role="status" hidden></p>
+          <p>공유받은 코드로 잠금을 풀고 파일을 저장하세요. 코드는 이 브라우저에서만 사용합니다.</p>
+          <a href="#install">처음이라면 설치 가이드 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <form id="download-form" autocomplete="off">
+          <fieldset id="platforms">
+            <legend class="visually-hidden">운영체제 선택</legend>
+            <div class="platforms">
+              <label class="platform">
+                <input type="radio" name="platform" value="windows" data-sha256="a09bafca03159a7f06d96a49362fb29b25edb70993b289b7f48e25dd7805ede5" checked>
+                <span class="platform-name"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows</span>
+                <span class="platform-spec">Windows 11 · x64</span>
                 <span class="platform-description">EXE · 37.5 MB</span>
-              </span>
-              <span class="platform-spec">빌드 <span id="windows-build">94c5c125be</span> · 포탑 판독 속도 개선 · 미니맵과 킬각 판정 보완</span>
-            </label>
-            <label class="platform">
-              <input type="radio" name="platform" value="mac" data-sha256="f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726">
-              <span class="platform-heading">
-                <span class="os-icon mac-icon" aria-hidden="true"><i></i></span>
-                <span><strong class="platform-name">Mac <span class="badge">베타</span></strong><span class="platform-spec">macOS 14 이상 · Apple Silicon</span></span>
+              </label>
+              <label class="platform">
+                <input type="radio" name="platform" value="mac" data-sha256="f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726">
+                <span class="platform-name"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Mac <small>베타</small></span>
+                <span class="platform-spec">macOS 14+ · Apple&nbsp;Silicon</span>
                 <span class="platform-description">ZIP · 21.5 MB</span>
-              </span>
-              <span class="platform-spec">빌드 ddb8f2e601 · 대시보드 버튼과 화면별 조작 개선</span>
-            </label>
-          </div>
-        </fieldset>
-        <div class="download-panel">
-          <div class="unlock">
-            <div class="unlock-fields">
-              <label for="download-code">다운로드 코드</label>
-              <div class="code-input">
-                <input id="download-code" type="password" placeholder="한글 다섯 단어" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="code-help">
-                <button id="reveal-code" type="button" aria-pressed="false" aria-controls="download-code">코드 표시</button>
-              </div>
-              <p id="code-help">띄어쓰기는 생략해도 됩니다. 코드는 이 브라우저에서만 사용합니다.</p>
+              </label>
             </div>
+          </fieldset>
+          <div class="release windows">빌드 <span id="windows-build">94c5c125be</span> · 포탑 판독 속도 개선 · 미니맵과 킬각 판정 보완</div>
+          <div class="release mac">빌드 ddb8f2e601 · 대시보드 버튼과 화면별 조작 개선</div>
+          <div class="unlock">
+            <label for="download-code">다운로드 코드</label>
+            <div class="code-input">
+              <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+              <input id="download-code" type="password" placeholder="한글 다섯 단어" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="code-help download-status">
+              <button id="reveal-code" type="button" aria-pressed="false" aria-controls="download-code">코드 표시</button>
+            </div>
+            <p id="code-help">띄어쓰기는 생략해도 됩니다.</p>
             <button class="action primary" id="unlock-button" type="submit" disabled>잠금 해제</button>
           </div>
           <div class="download-progress" id="download-progress" hidden>
             <progress id="progress" aria-label="다운로드 진행률"></progress>
             <span id="transfer-size" aria-hidden="true"></span>
           </div>
-          <p id="download-status" class="download-status" role="status"></p>
+          <p id="download-status" role="status"></p>
           <div class="download-result" id="download-result" hidden>
             <a class="action primary" id="save-file">파일 저장</a>
             <details><summary>파일 확인용 SHA-256</summary><code id="download-hash"></code></details>
           </div>
-          <p id="platform-hint" class="download-note">Windows 업데이트는 경기 후 앱을 닫고 새 설치 파일을 실행하세요. 설정과 복기 기록은 유지됩니다.</p>
-        </div>
-      </form>
-      <p class="download-privacy">암호화된 파일은 공개되어 있으며 다운로드 코드가 있어야 열 수 있습니다.</p>
-      <noscript><p class="notice">브라우저에서 다운로드 잠금을 해제하려면 JavaScript가 필요합니다.</p></noscript>
+          <p id="platform-hint">Windows 업데이트는 경기 후 앱을 닫고 새 설치 파일을 실행하세요. 설정과 복기 기록은 유지됩니다.</p>
+          <p class="notice windows">코드 서명이 없어 SmartScreen 경고가 표시될 수 있습니다.</p>
+          <p class="notice mac">Developer ID 서명과 Apple 공증이 없어 macOS가 실행을 제한할 수 있습니다.</p>
+          <noscript>잠금 해제에는 JavaScript가 필요합니다.</noscript>
+        </form>
+      </div>
     </section>
 
-    <section class="section layout" id="install" aria-labelledby="install-title">
-      <div class="section-heading">
-        <h2 id="install-title">설치와 첫 실행</h2>
-        <p>처음 실제 경기를 열 때는 패치 자료를 받을 인터넷 연결이 필요합니다. 연습 모드와 테두리 없는 창으로 시작하세요.</p>
+    <section id="install" class="layout guide" aria-labelledby="install-title">
+      <div class="section-title">
+        <p class="eyebrow">Quick start</p>
+        <h2 id="install-title">설치 가이드</h2>
+        <p>첫 실행 때는 패치 자료를 받을 인터넷 연결이 필요합니다. 게임은 테두리 없는 창으로 설정하고 연습 모드에서 먼저 확인하세요.</p>
       </div>
-      <div class="install-grid">
-        <article>
-          <h3>Windows</h3>
+      <div class="accordion">
+        <details id="install-windows" name="setup" open>
+          <summary><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows 설치와 업데이트</summary>
           <ol>
-            <li>잠금을 해제해 설치 파일을 저장하고 실행하세요.</li>
-            <li>설치 완료 화면에서 <strong>Rift Coach 열기</strong>를 누르거나 시작 메뉴에서 앱을 엽니다. 초상화와 주문 아이콘에 필요한 패치 자료를 자동으로 받습니다. 실패하면 앱의 <strong>다시 받기</strong>를 누르세요.</li>
-            <li>이후에는 <strong>Rift Coach - 모의 경기</strong>로 게임 없이 확인할 수 있습니다. 새 패치는 <strong>설정 → 데이터 → 최신 버전 확인</strong>에서 확인합니다.</li>
-            <li>정글 동선은 경기 종료 후 <strong>복기 → 공식 타임라인 → 정글 통계 · 실험</strong>에서 확인하세요. 시간을 고르고 1분 전 구역 조건을 켠 다음, 실제 위치를 열어 비교하세요. 통계 자료는 설치 파일에 포함됩니다.</li>
-            <li>설정 → 일반 → 음성 알림에서 F1과 M1을 미리 들어 보세요. 기본 설정에서는 자유 문장을 시스템 음성으로 읽습니다.</li>
-            <li>일반 코칭 문장도 같은 목소리로 듣고 싶다면 같은 화면의 <strong>추가 음성 설치</strong>를 누르세요. 출처와 크기를 확인한 뒤 음성 엔진과 모델 약 393 MiB를 앱이 직접 내려받아 검증합니다. 추가 메모리가 약 500 MB 필요합니다.</li>
+            <li>기존 앱이 열려 있으면 경기가 끝난 뒤 종료하고 <strong>RiftCoach-Setup.exe</strong>를 실행하세요. 업데이트할 때는 기존 설치 폴더를 사용하세요.</li>
+            <li>설치 완료 화면에서 <strong>Rift Coach 열기</strong>를 누르세요. 초상화와 주문 아이콘은 자동으로 받습니다. 실패하면 앱에서 <strong>다시 받기</strong>를 누르세요.</li>
+            <li>시작 메뉴의 <strong>Rift Coach - 모의 경기</strong>에서 게임 없이 화면을 확인할 수 있어요. 새 패치는 설정 → 데이터 → 최신 버전 확인에서 확인하세요.</li>
           </ol>
-          <p>계정 설정 없이 바로 플레이해도 복기가 저장됩니다. 여러 계정으로 플레이했다면 복기에서 계정별 성적을 확인하세요. 이름이 빠진 예전 경기는 직접 골라 계정을 지정하거나 해제할 수 있습니다.</p>
-          <p><strong>설정 → 데이터</strong>에서 기본 계정과 개인 Riot API 키를 각각 관리합니다. 키만 등록하면 조회가 시작되지 않습니다. 프로필에서 이름#태그로 랭크와 숙련도를 확인하거나, 최근 10경기를 동기화하거나, 한 경기의 구매·교전 타임라인을 불러올 수 있습니다. 자동 동기화는 기본으로 꺼져 있습니다.</p>
-          <p>게임 복사 진단은 클립보드 변경 번호와 유니코드 텍스트 형식 유무를 확인합니다. 복사한 내용은 읽지 않습니다.</p>
-          <p class="notice">설치 파일은 코드 서명이 없어 SmartScreen 경고가 표시될 수 있습니다.</p>
-        </article>
-        <article>
-          <h3>Mac 베타</h3>
+        </details>
+        <details id="install-mac" name="setup">
+          <summary><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Mac 베타 설치와 권한 설정</summary>
           <ol>
-            <li>잠금을 해제해 ZIP을 저장하고 압축을 푸세요. macOS 14에서의 실행은 검증 대기 중입니다.</li>
-            <li><strong>Rift Coach.app</strong>을 응용 프로그램 폴더로 옮기고 Finder에서 실행하세요.</li>
-            <li><strong>설정 → 데이터 → 최신 버전 확인</strong>에서 패치 자료를 다운로드하세요.</li>
-            <li>화면 인식을 사용할 경우 macOS의 화면 기록 권한을 승인하세요.</li>
-            <li>설정 → 일반 → 음성 알림에서 고정 알림용 F1·M1을 선택할 수 있습니다. 일반 코칭 문장은 macOS 시스템 음성으로 읽습니다.</li>
+            <li>Apple Silicon Mac에서 ZIP의 압축을 풀고 <strong>Rift Coach.app</strong>을 응용 프로그램 폴더로 옮겨 Finder에서 실행하세요.</li>
+            <li>설정 → 데이터 → 최신 버전 확인에서 패치 자료를 받으세요.</li>
+            <li>화면 인식을 사용하려면 macOS의 화면 기록 권한이 필요합니다.</li>
           </ol>
-          <p class="notice">Mac 베타는 임시 서명으로 제공됩니다. Developer ID 서명과 Apple 공증이 없어 macOS가 실행을 제한할 수 있습니다.</p>
-        </article>
+          <p>Mac 베타는 임시 서명으로 제공되며 macOS 14에서의 실행은 검증 대기 중입니다.</p>
+        </details>
+        <details>
+          <summary>내가 받은 파일을 확인하려면?</summary>
+          <p>파일을 저장한 폴더에서 다음 명령을 실행하세요. 출력값과 저장 버튼 아래의 SHA-256 값이 일치하는지 확인하세요.</p>
+          <strong>Windows PowerShell</strong>
+          <pre><code>Get-FileHash .\RiftCoach-Setup.exe -Algorithm SHA256</code></pre>
+          <strong>Mac 터미널</strong>
+          <pre><code>shasum -a 256 RiftCoach-macOS-arm64.zip</code></pre>
+        </details>
       </div>
-      <details class="hash-help">
-        <summary>SHA-256 확인 방법</summary>
-        <p>파일이 있는 폴더에서 명령을 실행하고 출력값을 잠금 해제 후 표시된 SHA-256과 비교하세요.</p>
-        <div class="code-grid">
-          <div><h3>Windows PowerShell</h3><pre><code>Get-FileHash .\RiftCoach-Setup.exe -Algorithm SHA256</code></pre></div>
-          <div><h3>Mac 터미널</h3><pre><code>shasum -a 256 RiftCoach-macOS-arm64.zip</code></pre></div>
-        </div>
-      </details>
     </section>
-
-    <section class="section layout safety" id="privacy" aria-labelledby="safety-title">
-      <div class="section-heading">
-        <h2 id="safety-title">데이터와 안전</h2>
+    <section id="faq" class="layout guide" aria-labelledby="faq-title">
+      <div class="section-title">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p id="privacy" class="notice"><strong>대인전 사용 시 주의하세요</strong>사람을 상대하는 경기에서는 상대 주문 추적과 화면 기반 기능이 기본으로 꺼집니다. 이를 대인전에서 사용하면 Riot 규정 위반으로 계정 제재를 받을 수 있습니다. 경기 유형을 확인할 수 없을 때도 제한 기능은 꺼집니다.</p>
       </div>
-      <dl>
-        <div>
-          <dt>경기 데이터</dt>
-          <dd>기본 코칭은 Riot 공식 Live Client Data API와 공개 패치 자료를 사용합니다. 화면 인식을 켜면 운영체제의 캡처 기능으로 게임 창만 읽습니다. 게임 메모리 접근과 게임 입력 자동화는 사용하지 않습니다.</dd>
-        </div>
-        <div>
-          <dt>개인정보</dt>
-        <dd>이 다운로드 페이지에는 분석 도구나 추적 스크립트가 없습니다. 다운로드 코드는 사이트로 전송되거나 저장되지 않습니다. 앱의 복기 기록과 연습 측정 원본은 사용자 기기에 저장됩니다. 참가자 Riot ID는 복기와 검색을 위해 사용자 기기에 저장하며, AI 복기 자료에서는 제외합니다. AI 코치는 기본 꺼짐이며, 클라우드 분석을 요청할 때는 전송할 자료를 확인하고 동의해야 합니다.</dd>
-        </div>
-        <div>
-          <dt>대인전 제한</dt>
-          <dd>사람 상대 경기에서는 상대 주문 추적과 화면 기반 기능이 기본적으로 꺼집니다. 이 기능을 대인전에서 사용하면 Riot 규정 위반이며 계정 제재 위험이 있습니다. 경기 유형을 확인할 수 없을 때도 제한 기능은 꺼집니다. 테스트는 연습 모드에서 진행하세요.</dd>
-        </div>
-        <div>
-          <dt>Riot Games 고지</dt>
-          <dd>Rift Coach는 Riot Games의 승인을 받지 않았으며 Riot Games나 Riot Games의 지식재산을 공식적으로 제작·관리하는 관계자의 견해나 의견을 대변하지 않습니다. Riot Games와 관련 지식재산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.</dd>
-        </div>
-      </dl>
+      <div class="accordion">
+        <details>
+          <summary>다운로드 코드는 어디서 받나요?</summary>
+            <p>개인 배포판이라 배포자가 별도로 공유한 코드가 필요합니다. 공개된 파일은 암호화되어 있고, 브라우저는 코드를 저장하거나 서버로 보내지 않습니다. 코드를 잘못 입력했다면 2분 이내에 같은 탭에서 다시 입력하세요. 파일을 처음부터 내려받지 않아도 됩니다.</p>
+        </details>
+        <details>
+          <summary>시작하려면 Riot API 키가 필요한가요?</summary>
+          <p>계정 설정이나 키 없이도 플레이하고 복기를 저장할 수 있어요. 복기에서는 계정별 성적을 확인하고, 이름이 빠진 예전 경기에는 직접 계정을 지정하거나 해제할 수 있습니다.</p>
+          <p>설정 → 데이터에서 기본 계정과 개인 Riot API 키를 각각 관리합니다. 랭크·숙련도 조회, 최근 10경기 동기화, 공식 구매·교전 타임라인에 키를 사용합니다. 키만 등록해도 자동으로 조회되지는 않으며 자동 동기화는 기본으로 꺼져 있어요.</p>
+        </details>
+        <details>
+          <summary>챔피언 상성과 아이템 빌드는 어떻게 보나요?</summary>
+          <p>픽 단계에 앱에서 챔피언과 포지션을 고르세요. Windows에서 OP.GG 자동 조회를 켜면 유리한 상대와 까다로운 상대, 아군 조합과 빌드를 볼 수 있습니다. 예상 상대가 실제 배정과 같으면 미리 받은 자료를 이어 씁니다. TrackDIFF 통계도 직접 조회할 수 있어요.</p>
+          <p>경기 전에는 상대 스킬의 기본 쿨다운이 표시됩니다. 지원하는 챔피언은 코어 아이템과 신발·치유 감소 아이템을 구분해 보여줍니다.</p>
+        </details>
+        <details>
+          <summary>음성 알림과 AI 코칭을 따로 쓸 수 있나요?</summary>
+          <p>네. 설정 → 일반 → 음성 알림에서 고정 알림용 F1과 M1을 들어보세요. 일반 문장은 기본으로 시스템 음성이 읽습니다.</p>
+          <p>Windows에서는 같은 화면의 <strong>추가 음성 설치</strong>를 누르면 일반 코칭도 같은 목소리로 들을 수 있어요. 출처와 크기를 확인하면 앱이 엔진과 모델 약 393 MiB를 내려받아 검증합니다. 메모리가 약 500 MB 더 필요합니다.</p>
+        </details>
+        <details>
+          <summary>정글 동선 복기는 어떤 자료를 쓰나요?</summary>
+          <p>Windows에서 경기 종료 후 복기 → 공식 타임라인 → 정글 통계 · 실험을 여세요. 시간을 고르고 1분 전 구역 조건을 켠 다음 실제 위치와 비교하세요.</p>
+          <p>한국 솔랭 16.23 패치 9,775경기의 통계가 설치 파일에 포함됩니다. 같은 조건의 표본이 30경기 이상일 때만 표시합니다. 목격과 칼날부리 와드를 가정하는 실험도 있습니다.</p>
+        </details>
+        <details>
+          <summary>내 화면과 경기 기록은 어떻게 처리하나요?</summary>
+          <p>기본 코칭은 Riot 공식 Live Client Data API와 공개 패치 자료를 사용합니다. 화면 인식은 운영체제의 캡처 기능으로 게임 창만 읽습니다. 게임 메모리에 접근하거나 게임 입력을 자동화하지 않습니다.</p>
+          <p>복기 기록, 참가자 Riot ID와 연습 측정 원본은 기기에 저장됩니다. Riot ID는 복기와 검색에 쓰며 AI 복기 자료에서 제외합니다. 클라우드 분석을 요청할 때는 전송할 자료를 확인하고 동의해야 합니다.</p>
+          <p>복사 진단은 클립보드의 변경 번호와 유니코드 텍스트 형식 유무만 확인합니다. 복사한 내용은 읽지 않습니다. 이 페이지에는 분석 도구와 추적 스크립트가 없습니다.</p>
+        </details>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="layout footer-row">
-      <a class="brand" href="#top"><img src="assets/compass.png" alt="" width="28" height="28"><span>Rift Coach</span></a>
-      <p>개인 배포판입니다. Rift Coach는 Riot Games의 승인을 받거나 후원받는 프로젝트가 아닙니다.</p>
+    <div class="layout">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#compass"/></svg>Rift Coach</a>
+      <p>Rift Coach는 Riot Games의 승인이나 후원을 받지 않은 개인 배포판이며 Riot Games 또는 그 관계자의 견해를 대변하지 않습니다. Riot Games와 관련 지식재산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.</p>
+      <a href="#top" class="to-top" aria-label="맨 위로">↑</a>
     </div>
   </footer>
+
+  <dialog id="cinema" aria-labelledby="cinema-title">
+    <div class="movie-head">
+      <h2 id="cinema-title">Rift Coach 소개 영상</h2>
+      <button id="movie-close" type="button" aria-label="영상 닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" width="1280" height="720" aria-label="Rift Coach 기능 소개" data-poster="media/rift-coach-intro.webp?v=3">
+      <source src="media/rift-coach-intro.mp4?v=3" type="video/mp4">
+      <track kind="captions" src="media/rift-coach-intro.ko.vtt?v=3" srclang="ko" label="한국어">
+    </video>
+    <p class="video-meta">Windows · 연습 모드 및 모의 화면 · 46초</p>
+    <div class="chapters" aria-label="영상 장면 선택" role="group">
+      <button data-start="0">처음부터</button>
+      <button data-start="2.6">오버레이</button>
+      <button data-start="6.4">스펠 체크</button>
+      <button data-start="11.2">QWER</button>
+      <button data-start="15.6">AI 코칭</button>
+      <button data-start="20.5">포탑 사거리</button>
+      <button data-start="26.8">피격 위험</button>
+      <button data-start="30.3">복기</button>
+      <button data-start="35.6">정글 동선</button>
+    </div>
+    <p class="video-error" hidden>영상을 재생할 수 없습니다. <a href="media/rift-coach-intro.mp4?v=3">영상 파일 열기</a></p>
+  </dialog>
 </body>
 </html>
