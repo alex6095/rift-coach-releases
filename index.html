@@ -8,8 +8,8 @@
   <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 경기 중 오버레이, 연습 모드의 포탑 사거리와 피해 추정, 경기 후 복기를 한 앱에서 확인하세요.">
   <title>Rift Coach · 앱 소개와 다운로드</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="downloads.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="downloads.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -36,7 +36,7 @@
           <h1 id="hero-title">경기 중 코칭,<br><span>경기 후 복기.</span></h1>
           <p class="intro">드래곤과 바론 타이머를 경기 화면에서 확인하고, 연습 모드에서 포탑 사거리와 콤보 피해를 살펴보세요. 경기 뒤에는 아이템 구매와 교전 흐름, 상대 정글러의 동선을 다시 볼 수 있습니다.</p>
           <div class="hero-actions">
-            <a class="action primary" href="#downloads">앱 받기</a>
+            <a class="action primary" href="#downloads">앱 다운로드</a>
             <a class="action secondary" href="#features">주요 기능 보기</a>
           </div>
         </div>
@@ -93,54 +93,57 @@
       <div class="section-heading">
         <h2 id="download-title">다운로드</h2>
         <p id="build-check" role="status" hidden></p>
-        <p>받을 파일을 선택하고 다운로드 코드를 입력하세요.</p>
-        <p>Windows 업데이트는 경기 후 앱을 닫고 새 설치 파일을 실행하세요. 기존 앱을 지울 필요 없이 설정과 복기 기록이 유지됩니다.</p>
+        <p>사용할 컴퓨터를 선택한 뒤 코드로 잠금을 풀고 파일을 저장하세요.</p>
       </div>
       <form id="download-form" autocomplete="off">
         <fieldset id="platforms">
-          <legend class="visually-hidden">받을 파일</legend>
+          <legend class="visually-hidden">운영체제 선택</legend>
           <div class="platforms">
             <label class="platform">
-              <input type="radio" name="platform" value="windows" data-sha256="6ef36cfcdb06969d489a62e99f5d65564e8ab24459e74c80b68113519da094d5" checked>
+              <input type="radio" name="platform" value="windows" data-sha256="07a2336aabc17a3e07f3d2cee326ff829ac1ee0a6afd703e251873830c52225b" checked>
               <span class="platform-heading">
                 <span class="os-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span><strong class="platform-name">Windows</strong><span class="platform-spec">Windows 11 · x64</span></span>
+                <span><strong class="platform-name">Windows <span class="badge">안정판</span></strong><span class="platform-spec">Windows 11 · x64</span></span>
+                <span class="platform-description">EXE · 37.5 MB</span>
               </span>
-              <span class="platform-description">설치 프로그램 · EXE · 50.2 MB</span>
-              <span class="platform-spec">안정판 · 빌드 <span id="windows-build">eb18423fd2</span> · 포탑 추적 개선 · 실험실 통합 · 복기 중복 저장 수정</span>
+              <span class="platform-spec">빌드 <span id="windows-build">35b603b655</span> · 음성 무손실 압축 · 화면 인식 설정 개선 · 측정 용량 표시</span>
             </label>
             <label class="platform">
               <input type="radio" name="platform" value="mac" data-sha256="f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726">
               <span class="platform-heading">
                 <span class="os-icon mac-icon" aria-hidden="true"><i></i></span>
                 <span><strong class="platform-name">Mac <span class="badge">베타</span></strong><span class="platform-spec">macOS 14 이상 · Apple Silicon</span></span>
+                <span class="platform-description">ZIP · 21.5 MB</span>
               </span>
-              <span class="platform-description">압축 앱 번들 · ZIP · 21.5 MB</span>
               <span class="platform-spec">빌드 ddb8f2e601 · 대시보드 버튼과 화면별 조작 개선</span>
             </label>
           </div>
         </fieldset>
-        <div class="unlock">
-          <div class="unlock-fields">
-            <label for="download-code">다운로드 코드</label>
-            <div class="code-input">
-              <input id="download-code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="code-help">
-              <button id="reveal-code" type="button" aria-pressed="false" aria-controls="download-code">코드 표시</button>
+        <div class="download-panel">
+          <div class="unlock">
+            <div class="unlock-fields">
+              <label for="download-code">다운로드 코드</label>
+              <div class="code-input">
+                <input id="download-code" type="password" placeholder="한글 다섯 단어" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="code-help">
+                <button id="reveal-code" type="button" aria-pressed="false" aria-controls="download-code">코드 표시</button>
+              </div>
+              <p id="code-help">띄어쓰기는 생략해도 됩니다. 코드는 이 브라우저에서만 사용합니다.</p>
             </div>
-            <p id="code-help">한글 다섯 단어를 입력하세요. 띄어쓰기는 생략할 수 있습니다.</p>
+            <button class="action primary" id="unlock-button" type="submit" disabled>잠금 해제</button>
           </div>
-          <button class="action primary" id="unlock-button" type="submit" disabled>잠금 해제</button>
-        </div>
-        <div class="download-progress" id="download-progress" hidden>
-          <progress id="progress" aria-label="다운로드 진행률"></progress>
-        </div>
-        <p id="download-status" class="download-status" role="status"></p>
-        <div class="download-result" id="download-result" hidden>
-          <a class="action primary" id="save-file">파일 저장</a>
-          <p>SHA-256 <code id="download-hash"></code></p>
+          <div class="download-progress" id="download-progress" hidden>
+            <progress id="progress" aria-label="다운로드 진행률"></progress>
+            <span id="transfer-size" aria-hidden="true"></span>
+          </div>
+          <p id="download-status" class="download-status" role="status"></p>
+          <div class="download-result" id="download-result" hidden>
+            <a class="action primary" id="save-file">파일 저장</a>
+            <details><summary>파일 확인용 SHA-256</summary><code id="download-hash"></code></details>
+          </div>
+          <p id="platform-hint" class="download-note">Windows 업데이트는 경기 후 앱을 닫고 새 설치 파일을 실행하세요. 설정과 복기 기록은 유지됩니다.</p>
         </div>
       </form>
-      <p class="download-note">암호화된 파일은 공개되어 있습니다. 파일을 열려면 다운로드 코드가 필요합니다. 코드는 브라우저에서만 사용됩니다.</p>
+      <p class="download-privacy">암호화된 파일은 공개되어 있으며 다운로드 코드가 있어야 열 수 있습니다.</p>
       <noscript><p class="notice">브라우저에서 다운로드 잠금을 해제하려면 JavaScript가 필요합니다.</p></noscript>
     </section>
 
