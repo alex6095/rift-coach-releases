@@ -218,8 +218,24 @@ h2 { font-size: clamp(30px, 2.7vw, 44px); font-weight: 700; line-height: 1.24; l
 .release { color: #b8c6d7; padding-block: 14px 20px; font-size: 13px; text-wrap: balance }
 #download-form:has([value=windows]:checked) .mac,
 #download-form:has([value=mac]:checked) .windows,
-#download-form:has(.download-result:not([hidden])) .unlock { display: none }
-.unlock label { display: block; font-weight: 600; margin-bottom: 8px }
+#download-form:has(.download-result:not([hidden])) .unlock,
+#download-form:has(.download-result:not([hidden])) #update-button { display: none }
+#previous-release { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line) }
+#pick-release:not(.primary) { border: 1px solid #ad925f; color: var(--gold); background: #f2ce8908 }
+#pick-release:not(.primary):hover { background: #f2ce891c }
+#file-help, #remember-choice p { color: var(--silver); font-size: 14px; line-height: 1.55; margin-top: 8px }
+#remember-choice { margin-top: 18px }
+#remember-choice label { display: flex; font-weight: 600; align-items: center; gap: 9px; cursor: pointer; font-size: 14px; margin: 0 }
+#remember-access { flex: none; margin: 0; width: 17px; height: 17px; accent-color: var(--gold) }
+#remember-choice p { margin: 3px 0 0 26px; color: var(--quiet); font-size: 13px }
+.access-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 12px; font-size: 14px; color: #a3e3d6 }
+.access-row span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: currentColor; border-radius: 50%; vertical-align: 2px }
+#forget-access { min-height: 36px; color: var(--silver); text-decoration: underline; text-underline-offset: 4px }
+#forget-access:hover { color: white }
+#code-pane { border: none }
+#code-pane summary { padding: 0; font-size: 15px; color: var(--silver) }
+#code-pane[open] summary { color: var(--ink); padding-bottom: 12px }
+#code-pane summary:hover { color: var(--gold) }
 .code-input { display: flex; align-items: center; gap: 10px; padding: 3px 5px 3px 15px; background: #08131f; border-radius: 9px; border: 1px solid #46596d }
 .code-input .icon { color: var(--quiet); width: 19px }
 .code-input:focus-within { border-color: var(--gold); box-shadow: 0 0 0 2px #f2ce891a }
