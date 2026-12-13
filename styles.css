@@ -218,11 +218,8 @@ h2 { font-size: clamp(30px, 2.7vw, 44px); font-weight: 700; line-height: 1.24; l
 .release { color: #b8c6d7; padding-block: 14px 20px; font-size: 13px; text-wrap: balance }
 #download-form:has([value=windows]:checked) .mac,
 #download-form:has([value=mac]:checked) .windows,
-#download-form:has(.download-result:not([hidden])) .unlock,
+#download-form:has(.download-result:not([hidden])) #first-access,
 #download-form:has(.download-result:not([hidden])) #update-button { display: none }
-#previous-release { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line) }
-#pick-release:not(.primary) { border: 1px solid #ad925f; color: var(--gold); background: #f2ce8908 }
-#pick-release:not(.primary):hover { background: #f2ce891c }
 #file-help, #remember-choice p { color: var(--silver); font-size: 14px; line-height: 1.55; margin-top: 8px }
 #remember-choice { margin-top: 18px }
 #remember-choice label { display: flex; font-weight: 600; align-items: center; gap: 9px; cursor: pointer; font-size: 14px; margin: 0 }
@@ -232,19 +229,6 @@ h2 { font-size: clamp(30px, 2.7vw, 44px); font-weight: 700; line-height: 1.24; l
 .access-row span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: currentColor; border-radius: 50%; vertical-align: 2px }
 #forget-access { min-height: 36px; color: var(--silver); text-decoration: underline; text-underline-offset: 4px }
 #forget-access:hover { color: white }
-#code-pane { border: none }
-#code-pane summary { padding: 0; font-size: 15px; color: var(--silver) }
-#code-pane[open] summary { color: var(--ink); padding-bottom: 12px }
-#code-pane summary:hover { color: var(--gold) }
-.code-input { display: flex; align-items: center; gap: 10px; padding: 3px 5px 3px 15px; background: #08131f; border-radius: 9px; border: 1px solid #46596d }
-.code-input .icon { color: var(--quiet); width: 19px }
-.code-input:focus-within { border-color: var(--gold); box-shadow: 0 0 0 2px #f2ce891a }
-.code-input:has([aria-invalid=true]) { border-color: #f4998d }
-#download-code { flex: 1; outline: 0; border: none; padding: 0; background: transparent; line-height: 44px }
-#download-code::placeholder { color: #8f9eb1 }
-#reveal-code { flex: none; min-height: 44px; padding: 0 12px; border-radius: 6px; color: var(--gold); font-size: 14px; font-weight: 600 }
-#reveal-code:hover, .chapters button:hover { background: #f2ce8912 }
-#code-help { margin: 6px 0 15px; color: var(--quiet); font-size: 14px }
 #download-form .action { width: 100%; min-height: 52px; font-size: 16px }
 .download-progress { display: flex; align-items: center; gap: 14px; font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 18px }
 progress { flex: 1; min-width: 0; height: 9px; accent-color: var(--gold) }
@@ -438,9 +422,7 @@ video { display: block; width: 100%; height: auto; max-height: 66dvh; aspect-rat
   .platform-name small { font-size: 11px }
   .platform-spec, .platform-description, .release { font-size: 13px }
   .release { padding-block: 11px 19px; line-height: 1.6 }
-  .code-input { gap: 7px; padding-left: 10px }
-  #reveal-code { padding-inline: 7px; font-size: 13px }
-  #platform-hint, .notice, #code-help { font-size: 13px }
+  #platform-hint, .notice { font-size: 13px }
   #privacy { padding-top: 0 }
   .accordion p, .accordion li, .guide .section-title #privacy { font-size: 15px }
   summary { font-size: 16px; padding-block: 18px }

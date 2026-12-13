@@ -1,5 +1,5 @@
 // A release file proves possession locally. Never send a file, fingerprint,
-// access code or browser key to the publisher. Request the same index for all
+// browser key to the publisher. Request the same index for all
 // users of a platform. Build IDs are for the update notice only.
 const updateAccess = (() => {
   const encoder = new TextEncoder();
