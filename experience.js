@@ -106,13 +106,6 @@
   addEventListener("scroll", updateNav, { passive: true });
   addEventListener("resize", updateNav);
 
-  const selected = () => document.querySelector('input[name="platform"]:checked').value;
-  function alignGuide() {
-    document.querySelector("#install-" + selected()).open = true;
-  }
-  alignGuide();
-  document.querySelector("#platforms").addEventListener("change", alignGuide);
-
   const modal = document.querySelector("#cinema");
   const video = modal.querySelector("video");
   const warning = modal.querySelector(".video-error");
