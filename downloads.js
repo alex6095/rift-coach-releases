@@ -8,7 +8,8 @@
     const notice = document.querySelector("#build-check");
     notice.textContent = installed === published
       ? "현재 Windows 배포판을 사용 중입니다. 다시 설치할 필요가 없습니다."
-      : `설치된 빌드 ${installed} · 배포 빌드 ${published} — 버전이 다릅니다. Windows 다운로드를 눌러 교체하세요.`;
+      : `설치된 빌드 ${installed} · 배포 빌드 ${published} — 버전이 다릅니다. 앱에 업데이트 메뉴가 없는 경우에만 Windows 설치 파일을 직접 받으세요.`;
+    document.querySelector("#update-help").hidden = installed === published;
     notice.hidden = false;
   }
 
