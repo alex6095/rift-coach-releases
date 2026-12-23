@@ -8,9 +8,9 @@
   <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 실시간 오버레이와 AI 코칭부터 연습 모드, 경기 복기까지. Windows와 Mac에서 만나보세요.">
   <title>Rift Coach · 리그 오브 레전드 개인 코치</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
-  <link rel="preload" href="assets/heading.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/heading.woff2?v=2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/dawn.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="downloads.js?v=11" defer></script>
   <script src="experience.js?v=2" defer></script>
 </head>
@@ -151,12 +151,12 @@
           <a href="#install">처음이라면 설치 가이드 보기 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="download-panel">
-          <a class="package" id="download-windows" href="downloads/RiftCoach-Setup.exe?v=7acf35984f7a3a87774030cb4c770256bd7290e9827146596f1bb20c4f3246a6" download="RiftCoach-Setup.exe">
+          <a class="package" id="download-windows" href="downloads/RiftCoach-Setup.exe?v=b1d8476470fb4c268dc367ecb1fd77f077a954df4e5360d5338633e190b67439" download="RiftCoach-Setup.exe">
             <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>
             <span class="package-copy">
               <strong>Windows 다운로드</strong>
-              <span>Windows 11 · x64 · EXE · 42.0&nbsp;MB</span>
-              <span>빌드 <span id="windows-build">9d3efc552a</span></span>
+              <span>Windows 11 · x64 · EXE · 61.7&nbsp;MB</span>
+              <span>빌드 <span id="windows-build">2cb24b8062</span></span>
             </span>
             <span class="package-arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
           </a>
@@ -250,9 +250,9 @@
           <summary>음성 알림과 AI 코칭을 따로 쓸 수 있나요?</summary>
           <p>네. <strong>기본 코치</strong>는 AI 구독 없이 드래곤·바론 타이머와 부활 시간, 아이템과 교전 알림을 보여 줍니다. 상대 스킬과 아이템 빌드를 확인하고, 저장한 경기를 복기할 수도 있습니다.</p>
           <p>Windows의 설정 → AI 코치에서 <strong>질문만</strong>을 선택하면 경기 자동 분석을 켜지 않고도 질문할 수 있어요.</p>
-          <p>Windows에서 Codex를 연결하고 기기 내 음성 인식기를 설치한 뒤 <strong>음성 코치 → 대화 시작</strong>을 누르세요. 하늘을 선택했다면 “하늘아, 다음 용 언제 나와?” 또는 “코치, 다음 용 언제 나와?”라고 물어보세요. 기기에서 확인할 수 있는 타이머는 바로 답합니다.</p>
-          <p>대화 중 AI 답변이 필요한 질문은 자동으로 OpenAI에 전송되고 구독 사용량이 차감됩니다. Luna를 선택하면 질문을 글로 보내고, Astra를 선택하면 해당 음성 구간을 보냅니다.</p>
-          <p>Windows의 설정 → 일반 → 음성 알림에서 <strong>추가 음성 설치</strong>를 누르면 일반 코칭도 선택한 목소리로 들을 수 있어요. 출처와 크기를 확인하면 앱이 엔진과 모델 약 393 MiB를 내려받아 검증합니다. 메모리가 약 500 MB 더 필요합니다.</p>
+          <p>Windows의 <strong>음성 코치 → 코치 목소리</strong>에서 풀잎·서리·바람 등 여섯 목소리를 미리 들어 보세요. 새로 설치하면 풀잎으로 시작하고, 업데이트하면 기존 선택을 유지해요. 경기 알림에도 같은 목소리를 사용합니다. 자유로운 답변을 선택한 목소리로 들으려면 해당 음성 팩을 설치하세요.</p>
+          <p>Codex를 연결하고 기기 내 음성 인식기를 설치한 뒤 <strong>음성 코치 → 대화 시작</strong>을 누르세요. “내 말 들려?”, “다음 용 언제 나와?” 같은 정해진 질문에는 이름을 부르지 않아도 이 PC에서 답해요. 대화 중 마이크가 켜져 있으면 말소리를 기다리고, 말소리가 감지되면 오브가 움직여요. 게임 중에는 오버레이에서 마이크를 잠시 끄거나 답변 소리를 끌 수 있어요.</p>
+          <p>AI에게 물을 때는 “코치” 또는 선택한 이름으로 불러 주세요. 예를 들어 “풀잎아, 지금 어떤 아이템이 좋아?”라고 물어보세요. 기기에서 답하지 못하는 호출 질문은 OpenAI에 자동으로 전송되고 Codex 구독 사용량이 차감됩니다. Luna는 질문을 글로 보내고, Astra는 주변 목소리가 섞일 수 있는 해당 음성 구간을 보냅니다.</p>
         </details>
         <details>
           <summary>정글 동선 복기는 어떤 자료를 쓰나요?</summary>
