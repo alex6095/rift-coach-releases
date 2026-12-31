@@ -19,6 +19,10 @@
   for (const platform of ["windows", "mac"]) {
     const link = document.querySelector("#download-" + platform);
     const guide = document.querySelector("#install-" + platform);
+    if (!link?.href || !link.download) {
+      if (preferred === platform && guide) guide.open = true;
+      continue;
+    }
     const digest = new URL(link.href).searchParams.get("v");
     document.querySelector("#hash-" + platform).textContent = digest;
     link.addEventListener("click", () => { guide.open = true; });

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f19">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 실시간 오버레이와 AI 코칭부터 연습 모드, 경기 복기까지. Windows와 Mac에서 만나보세요.">
+  <meta name="description" content="리그 오브 레전드 개인 코치 Rift Coach. 실시간 오버레이와 AI 코칭부터 연습 모드, 경기 복기까지. Windows 11에서 만나보세요.">
   <title>Rift Coach · 리그 오브 레전드 개인 코치</title>
   <link rel="icon" type="image/png" href="assets/compass.png">
   <link rel="preload" href="assets/heading.woff2?v=3" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/dawn.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script src="downloads.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="downloads.js?v=12" defer></script>
   <script src="experience.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -62,7 +62,7 @@
               <svg class="icon" aria-hidden="true"><use href="#play"/></svg>소개 영상<span>0:46</span>
             </a>
           </div>
-          <p class="requirements">Windows 11 <i></i> Mac 베타 <span>로그인 없이 바로 받기</span></p>
+          <p class="requirements">Windows 11 <i></i> x64 <span>로그인 없이 바로 받기</span></p>
         </div>
       </div>
     </section>
@@ -147,33 +147,31 @@
           <h2 id="download-title">Rift Coach 다운로드</h2>
           <p id="build-check" role="status" hidden></p>
           <p>Windows 음성 코치에서 대화를 시작하면 이름을 부르지 않고 바로 물어볼 수 있어요. 게임 중에 “코치 카드만 꺼 줘”나 “이동 모드 켜 줘”라고 말해 보세요. 오버레이에서 마이크나 답변 소리도 잠시 끌 수 있어요.</p>
-          <p id="update-help">이미 설치했다면 앱 왼쪽 아래 <strong>업데이트</strong>를 누르세요. 버튼이 보이지 않으면 <strong>설정 → 일반 → 업데이트 확인</strong>을 선택하세요.</p>
+          <p id="update-help">왼쪽 아래 <strong>패치노트</strong>에서 변경 내용을 보고, <strong>업데이트</strong>에 파란 점이 보이면 새 버전을 받으세요. 구버전은 <strong>설정 → 일반 → 업데이트 확인</strong>에서 확인할 수 있어요.</p>
           <a href="#install">처음이라면 설치 가이드 보기 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="download-panel">
-          <a class="package" id="download-windows" href="downloads/RiftCoach-Setup.exe?v=6720180bc5110f4686faa2ae0f6c796e3decc150dd2c50f0ae9bf4179797643e" download="RiftCoach-Setup.exe">
+          <a class="package" id="download-windows" href="downloads/RiftCoach-Setup.exe?v=96d7bac9283351a982ca03c2507a75c2fdaff732ab021830d57fa7ff8f596cb6" download="RiftCoach-Setup.exe">
             <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>
             <span class="package-copy">
               <strong>Windows 다운로드</strong>
-              <span>Windows 11 · x64 · EXE · 62.2&nbsp;MB</span>
-              <span>빌드 <span id="windows-build">c833362689</span></span>
+              <span>Windows 11 · x64 · EXE · 63.8&nbsp;MB</span>
+              <span>빌드 <span id="windows-build">650c45188e</span></span>
             </span>
             <span class="package-arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
           </a>
-          <a class="package" id="download-mac" href="downloads/RiftCoach-macOS-arm64.zip?v=f6170fe5d430fd367f95116124325f40e3f6c27512dee09bcec56b0e95f91726" download="RiftCoach-macOS-arm64.zip">
+          <div class="package package-paused" id="mac-paused">
             <svg class="icon" aria-hidden="true"><use href="#apple"/></svg>
             <span class="package-copy">
-              <strong>Mac 다운로드 <small>베타</small></strong>
-              <span>macOS 14+ · Apple Silicon · ZIP · 21.5&nbsp;MB</span>
-              <span>빌드 <span id="mac-build">ddb8f2e601</span></span>
+              <strong>Mac <small>배포 일시 중단</small></strong>
+              <span>기존 베타는 일부 게임 모드를 구분하지 못합니다.</span>
+              <span>새 버전이 나올 때까지 게임 중 사용을 중단해 주세요.</span>
             </span>
-            <span class="package-arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
-          </a>
-          <p class="package-note">Windows 설치 파일은 서명되지 않아 SmartScreen 경고가 표시될 수 있습니다. Mac 베타는 Apple 공증을 받지 않았습니다.</p>
+          </div>
+          <p class="package-note">Windows 설치 파일은 서명되지 않아 SmartScreen 경고가 표시될 수 있습니다.</p>
           <details class="package-checksums" hidden>
             <summary>파일 확인용 SHA-256</summary>
             <strong>Windows</strong><code id="hash-windows"></code>
-            <strong>Mac</strong><code id="hash-mac"></code>
           </details>
         </div>
       </div>
@@ -194,7 +192,7 @@
             <li><strong>처음 설정</strong>에서 풀잎 목소리로 경기 알림을 들을지 선택하세요. <strong>기본값으로 시작</strong>을 누르면 추가 권한 없이 사용할 수 있어요. 대인전에서 상대 주문 추적과 화면 인식을 사용하면 Riot 규정을 위반하며 계정 제재 위험이 있습니다. 점멸 확인과 포탑 사거리 표시도 직접 선택해야 합니다.</li>
             <li>음성 팩과 한국어 인식기는 처음 설정에서 각각 설치할 수 있습니다. <strong>Codex로 질문만 사용</strong>을 선택하면 저장 후 AI 연결 설정으로 이동합니다. 마이크는 음성 코치 화면에서 직접 켜세요.</li>
             <li>기본 코치는 별도 설치나 구독이 필요 없습니다. AI 코치를 쓰려면 <strong>설정 → AI 코치</strong>에서 원하는 공급자를 선택하고 <strong>Codex CLI 설치</strong> 또는 <strong>Claude Code 설치</strong>를 누르세요. WinGet으로 설치가 끝나면 앱에 표시되는 안내에 따라 본인 계정으로 로그인하세요.</li>
-            <li>다음부터는 앱 왼쪽 아래의 <strong>업데이트</strong>를 누르세요. 새 버전이 있을 때만 버튼이 나타납니다. 설치 파일을 내려받아 검증한 뒤 코치가 다시 열립니다. 직접 확인하려면 <strong>설정 → 일반 → 업데이트 확인</strong>을 누르세요.</li>
+            <li>왼쪽 아래 <strong>최신 버전</strong>을 누르면 업데이트를 확인합니다. 새 버전이 있으면 <strong>업데이트</strong>로 바뀝니다. 누르면 파일 검증 후 앱을 다시 엽니다. 경기·밴픽·음성 작업 중에는 재시작을 미룰 수 있어요.</li>
             <li>경기나 음성 대화 중에는 재시작 시점을 선택하세요. 게임은 계속되지만 코치를 다시 여는 동안 오버레이가 잠시 사라지고, 수동 타이머와 대화가 초기화될 수 있습니다.</li>
             <li><strong>Windows 협곡 설정</strong>은 일반전·개인/2인 랭크·자유 랭크에서 함께 쓰고, 복기 성적은 대기열별로 나눠 봅니다. 칼바람을 다녀와도 협곡 설정은 유지됩니다.</li>
             <li><strong>설정 → 실험실 → 상대 정글 위치 확률</strong>은 기본으로 꺼져 있습니다. 화면 인식과 오버레이를 켜면 협곡 2~20분에 최근 목격과 미니맵 밝기, 과거 통계로 추정한 구역을 최대 3곳 표시합니다. 실제 위치와 다를 수 있습니다. 대인전 사용은 Riot 정책 위반이며 계정 제재 위험이 있습니다.</li>
@@ -208,21 +206,14 @@
           </ol>
         </details>
         <details id="install-mac" name="setup">
-          <summary><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Mac 베타 설치와 권한 설정</summary>
-          <ol>
-            <li>Apple Silicon Mac에서 ZIP의 압축을 풀고 <strong>Rift Coach.app</strong>을 응용 프로그램 폴더로 옮겨 Finder에서 실행하세요.</li>
-            <li>설정 → 데이터 → 최신 버전 확인에서 패치 자료를 받으세요.</li>
-            <li>화면 인식을 사용하려면 macOS의 화면 기록 권한이 필요합니다.</li>
-          </ol>
-          <p>현재 Mac 베타는 앱 내 업데이트를 지원하지 않습니다. 새 버전이 게시되면 이 페이지에서 ZIP을 받아 교체하세요. Apple 임시 서명을 사용하며 macOS 14 실기기 검증은 남아 있습니다.</p>
+          <summary><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Mac 베타를 사용 중이라면</summary>
+          <p>Mac 빌드 ddb8f2e601은 지원하지 않는 모드에서 일부 기능을 차단하는 최신 검사가 없고 자동 업데이트도 지원하지 않습니다. 게임 중에는 앱을 종료하고, 새 설치판이 공개되면 여기서 직접 받아 교체하세요.</p>
         </details>
         <details>
           <summary>내가 받은 파일을 확인하려면?</summary>
           <p>파일을 저장한 폴더에서 다음 명령을 실행하세요. 출력값과 다운로드 영역의 ‘파일 확인용 SHA-256’ 값이 일치하는지 확인하세요.</p>
           <strong>Windows PowerShell</strong>
           <pre><code>Get-FileHash .\RiftCoach-Setup.exe -Algorithm SHA256</code></pre>
-          <strong>Mac 터미널</strong>
-          <pre><code>shasum -a 256 RiftCoach-macOS-arm64.zip</code></pre>
         </details>
       </div>
     </section>
@@ -235,7 +226,7 @@
       <div class="accordion">
         <details>
           <summary>다른 PC에서도 업데이트할 수 있나요?</summary>
-          <p>네. Windows에서는 각 PC에 이 설치판을 한 번씩 설치하세요. 이후 앱이 새 버전을 알려 줍니다. Mac에서는 이 페이지에서 새 파일을 받으세요. 설정과 복기 기록은 각 PC에 따로 저장됩니다.</p>
+          <p>네. Windows에서는 각 PC에 이 설치판을 한 번씩 설치하세요. 이후 앱이 새 버전을 알려 줍니다. Mac 베타는 배포를 잠시 중단했습니다. 설정과 복기 기록은 각 PC에 따로 저장됩니다.</p>
         </details>
         <details>
           <summary>시작하려면 Riot API 키가 필요한가요?</summary>
@@ -256,7 +247,7 @@
         <details>
           <summary>음성 알림과 AI 코칭을 따로 쓸 수 있나요?</summary>
           <p>네. <strong>기본 코치</strong>는 AI 구독 없이 드래곤·바론 타이머와 부활 시간, 아이템과 교전 알림을 보여 줍니다. 상대 스킬과 아이템 빌드를 확인하고, 저장한 경기를 복기할 수도 있습니다.</p>
-          <p>Windows의 설정 → AI 코치에서 <strong>질문만</strong>을 선택하면 경기 자동 분석을 켜지 않고도 질문할 수 있어요.</p>
+          <p>Windows의 설정 → AI 코치에서 <strong>질문만</strong>을 선택하면 경기 요약을 준비하지 않고도 질문할 수 있어요. <strong>질문 + AI 카드</strong>는 라이브 코치에서 항목을 확인하고 한 번 보내기를 누를 때만 요약을 보냅니다. 게임 이미지는 직접 요청해 미리 보고 선택한 경우에만 첨부돼요.</p>
           <p>Windows의 <strong>음성 코치 → 코치 목소리</strong>에서 풀잎·서리·바람 등 여섯 목소리를 미리 들어 보세요. 새로 설치하면 풀잎으로 시작하고, 업데이트하면 기존 선택을 유지해요. 경기 알림에도 같은 목소리를 사용합니다. 자유로운 답변을 선택한 목소리로 들으려면 해당 음성 팩을 설치하세요.</p>
           <p>Codex를 연결하고 기기 내 음성 인식기를 설치한 뒤 <strong>음성 코치 → 대화 시작</strong>을 누르세요. “지금 어떤 아이템이 좋아?”처럼 바로 물어보세요. “코치”나 “풀잎아”로 시작해도 돼요. 다음 용 시간처럼 이 PC에서 확인할 수 있는 질문은 기기에서 답해요.</p>
           <p>대화 중 AI가 필요한 질문은 이름 없이 물어도 OpenAI에 자동 전송되고 Codex 구독 사용량이 차감됩니다. Luna는 질문을 글로 보내고, Astra는 해당 음성 구간을 보냅니다. 주변 대화도 질문으로 인식될 수 있어요. 보내기 전에 확인하려면 <strong>한 번만 녹음</strong>을 선택하세요.</p>

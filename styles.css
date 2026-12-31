@@ -208,7 +208,9 @@ h2 { font-size: clamp(30px, 2.7vw, 44px); font-weight: 700; line-height: 1.24; l
 .package.recommended { border-color: #bb975e; background: linear-gradient(100deg, #302d28, #161e2a) }
 .package.recommended > .icon, .package:hover > .icon { color: var(--pale) }
 .package.recommended .package-arrow, .package:hover .package-arrow { color: #271a0b; background: var(--gold) }
-.package:hover { border-color: var(--gold); background-color: #1e2d43 }
+a.package:hover { border-color: var(--gold); background-color: #1e2d43 }
+.package-paused { background: transparent; cursor: default }
+.package-paused .package-copy small { color: var(--pale) }
 .package-note { font-size: 14px; color: var(--silver); line-height: 1.65 }
 .package-checksums { min-width: 0; font-size: 14px }
 .package-checksums summary { font-size: 14px; color: var(--pale); padding: 7px 0 }
